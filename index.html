@@ -7,181 +7,228 @@
 
 <style>
 * {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
 }
 
 body {
-  font-family: Arial, sans-serif;
-  background: #fff8fc;
-  color: #38234b;
-  line-height: 1.6;
+    font-family: Arial, sans-serif;
+    background: #f8f7fc;
+    color: #25243a;
+    line-height: 1.7;
 }
 
-nav {
-  background: #4b286d;
-  color: white;
-  padding: 20px;
-  text-align: center;
+header {
+    background: #25243a;
+    color: white;
+    padding: 18px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: bold;
+    color: #d8c9ff;
 }
 
 nav a {
-  color: white;
-  margin: 8px;
-  text-decoration: none;
-  display: inline-block;
+    color: white;
+    text-decoration: none;
+    margin: 0 10px;
+    font-size: 14px;
 }
 
 .hero {
-  background: linear-gradient(135deg,#f8c8e8,#d9c4ff);
-  text-align: center;
-  padding: 90px 20px;
+    min-height: 420px;
+    padding: 90px 10%;
+    text-align: center;
+    background: linear-gradient(135deg, #e9e1ff, #ffffff);
 }
 
 .hero h1 {
-  font-size: 45px;
-  color: #5d267d;
+    font-size: 48px;
+    color: #29243f;
+    margin: 10px 0;
+}
+
+.hero h2 {
+    color: #8066b5;
+    font-size: 21px;
 }
 
 .hero p {
-  font-size: 20px;
-  margin: 15px 0;
+    max-width: 600px;
+    margin: 15px auto;
 }
 
 .btn {
-  display: inline-block;
-  background: #762d96;
-  color: white;
-  padding: 12px 25px;
-  border-radius: 25px;
-  text-decoration: none;
-  margin-top: 15px;
+    display: inline-block;
+    background: #8066b5;
+    color: white;
+    padding: 11px 25px;
+    border-radius: 25px;
+    text-decoration: none;
+    margin-top: 18px;
 }
 
 section {
-  max-width: 950px;
-  margin: auto;
-  padding: 55px 20px;
+    padding: 65px 10%;
+    text-align: center;
 }
 
-h2 {
-  text-align: center;
-  color: #762d96;
-  margin-bottom: 25px;
-}
-
-.cards {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 20px;
-  justify-content: center;
-}
-
-.card {
-  background: white;
-  padding: 25px;
-  border-radius: 18px;
-  flex: 1 1 220px;
-  box-shadow: 0 5px 20px #ead9f0;
-  text-align: center;
-}
-
-.card h3 {
-  color: #9a438f;
-  margin-bottom: 10px;
+section h2 {
+    color: #65518e;
+    font-size: 30px;
+    margin-bottom: 20px;
 }
 
 .about {
-  text-align: center;
-  max-width: 650px;
-  margin: auto;
+    max-width: 750px;
+    margin: auto;
+}
+
+.skills, .projects {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin-top: 25px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 14px;
+    box-shadow: 0 4px 15px #25243a12;
+    width: 220px;
+}
+
+.card h3 {
+    color: #8066b5;
+    margin-bottom: 8px;
+}
+
+.education {
+    background: #eee9f8;
+}
+
+.contact {
+    background: #25243a;
+    color: white;
+}
+
+.contact h2 {
+    color: #d8c9ff;
 }
 
 footer {
-  background: #4b286d;
-  color: white;
-  text-align: center;
-  padding: 20px;
+    background: #19182a;
+    color: white;
+    text-align: center;
+    padding: 18px;
+    font-size: 13px;
+}
+
+@media(max-width:600px) {
+    .hero h1 {
+        font-size: 34px;
+    }
+    nav {
+        margin-top: 12px;
+    }
 }
 </style>
 </head>
 
 <body>
 
-<nav>
-<h2 style="color:white;margin:0">Sadia's Portfolio</h2>
-<a href="#home">Home</a>
-<a href="#about">About</a>
-<a href="#education">Education</a>
-<a href="#skills">Skills</a>
-<a href="#projects">Projects</a>
-</nav>
+<header>
+    <div class="logo">SADIA.</div>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#education">Education</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
 
 <div class="hero" id="home">
-<p>Hello & Welcome!</p>
-<h1>I'm Sadia Asif</h1>
-<p>BSIT Student | Future IT Professional</p>
-<a class="btn" href="#about">Explore My Portfolio</a>
+    <h2>HELLO, WELCOME TO MY PORTFOLIO</h2>
+    <h1>I'm Sadia Asif</h1>
+    <h2>BSIT Student & Future IT Professional</h2>
+    <p>
+        I am learning technology, exploring web development
+        and building my skills one step at a time.
+    </p>
+    <a href="#about" class="btn">Discover More</a>
 </div>
 
 <section id="about">
-<h2>About Me</h2>
-<p class="about">
-Hello! My name is Sadia Asif. I am a BSIT
-first semester student. I am interested in
-information technology, programming and web
-development. I enjoy learning new technologies
-and improving my skills.
-</p>
+    <h2>About Me</h2>
+    <div class="about">
+        <p>
+            I am Sadia Asif, a Bachelor of Science in
+            Information Technology (BSIT) student at
+            The Islamia University of Bahawalpur.
+            I am interested in programming and web technologies.
+            I enjoy learning new skills and improving my
+            knowledge through practice.
+        </p>
+    </div>
 </section>
 
-<section id="education">
-<h2>My Education</h2>
-<div class="cards">
-<div class="card">
-<h3>BS Information Technology</h3>
-<p>First Semester</p>
-<p>Currently learning the fundamentals of IT.</p>
-</div>
-</div>
+<section class="education" id="education">
+    <h2>My Education</h2>
+    <div class="card" style="margin:auto">
+        <h3>BS Information Technology</h3>
+        <p>The Islamia University of Bahawalpur</p>
+        <p>Undergraduate Student</p>
+    </div>
 </section>
 
 <section id="skills">
-<h2>My Skills</h2>
-<div class="cards">
-<div class="card">
-<h3>Python</h3>
-<p>Learning basic programming concepts.</p>
-</div>
-<div class="card">
-<h3>Web Development</h3>
-<p>Learning HTML and website creation.</p>
-</div>
-<div class="card">
-<h3>ICT</h3>
-<p>Exploring information and communication technology.</p>
-</div>
-</div>
+    <h2>My Skills</h2>
+    <div class="skills">
+        <div class="card"><h3>HTML</h3><p>Web Page Structure</p></div>
+        <div class="card"><h3>CSS</h3><p>Web Page Styling</p></div>
+        <div class="card"><h3>Python</h3><p>Basic Programming</p></div>
+        <div class="card"><h3>Microsoft Word</h3><p>Document Preparation</p></div>
+    </div>
 </section>
 
 <section id="projects">
-<h2>My Projects</h2>
-<div class="cards">
-<div class="card">
-<h3>Python Calculator</h3>
-<p>A simple calculator project for learning Python.</p>
-</div>
-<div class="card">
-<h3>Personal Portfolio</h3>
-<p>A personal website created using HTML and CSS.</p>
-</div>
-</div>
+    <h2>My Practice Projects</h2>
+    <div class="projects">
+        <div class="card">
+            <h3>First HTML Page</h3>
+            <p>A simple webpage created while learning HTML.</p>
+        </div>
+        <div class="card">
+            <h3>Python Practice</h3>
+            <p>Basic Python programs using variables and print statements.</p>
+        </div>
+        <div class="card">
+            <h3>CSS Practice</h3>
+            <p>Learning colours, layouts and styling.</p>
+        </div>
+    </div>
+</section>
+
+<section class="contact" id="contact">
+    <h2>Let's Connect</h2>
+    <p>Thank you for visiting my portfolio!</p>
+    <p>Learning Today, Building Tomorrow.</p>
 </section>
 
 <footer>
-<p>© 2026 Sadia Asif | My Personal Portfolio</p>
-<p>Learning, Growing & Building My Future</p>
+    © 2027 Sadia Asif | Personal Portfolio
 </footer>
 
 </body>
