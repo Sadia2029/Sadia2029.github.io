@@ -9,14 +9,11 @@
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-deep: #070415;
-      --bg-indigo: #130b33;
-      --accent-purple: #9d7bff;
-      --accent-blue: #58a6ff;
-      --text-main: #f5f3ff;
-      --text-muted: #c4b5fd;
-      --glass-bg: rgba(15, 10, 40, 0.58);
-      --glass-border: rgba(167, 139, 250, 0.25);
+      --bg-dark: #070416;
+      --bg-mid: #10092d;
+      --accent: #a78bfa;
+      --text-main: #ffffff;
+      --text-soft: #d8ccff;
     }
 
     * {
@@ -31,7 +28,7 @@
 
     body {
       font-family: 'Plus Jakarta Sans', sans-serif;
-      background: radial-gradient(circle at 50% 20%, var(--bg-indigo), var(--bg-deep) 70%);
+      background: radial-gradient(circle at 50% 45%, var(--bg-mid), var(--bg-dark) 75%);
       color: var(--text-main);
       overflow-x: hidden;
       min-height: 100vh;
@@ -43,20 +40,20 @@
       inset: 0;
       width: 100vw;
       height: 100vh;
-      z-index: 0;
+      z-index: 1;
       pointer-events: none;
     }
 
-    /* Loading Screen (Video Style) */
+    /* Loading Screen */
     #loader {
       position: fixed;
       inset: 0;
-      background: #030208;
+      background: #020106;
       z-index: 9999;
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: opacity 0.8s ease, visibility 0.8s ease;
+      transition: opacity 0.7s ease, visibility 0.7s ease;
     }
 
     #loader.hidden {
@@ -69,19 +66,20 @@
       height: 14px;
       background: #ffffff;
       border-radius: 50%;
-      box-shadow: 0 0 30px 10px rgba(157, 123, 255, 0.55), 0 0 80px 25px rgba(88, 166, 255, 0.25);
-      animation: pulse 1.2s ease-in-out infinite;
+      box-shadow: 0 0 28px 10px rgba(130, 145, 255, 0.7), 0 0 90px 40px rgba(70, 85, 220, 0.35);
+      animation: pulse 1.1s ease-in-out infinite;
     }
 
     .loader-count {
       position: fixed;
-      right: 28px;
-      bottom: 20px;
+      right: 26px;
+      bottom: 18px;
       font-family: 'Space Grotesk', sans-serif;
-      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      font-size: clamp(3rem, 8vw, 5rem);
       font-weight: 700;
-      color: #fff;
+      color: #ffffff;
       letter-spacing: -2px;
+      line-height: 1;
     }
 
     @keyframes pulse {
@@ -99,29 +97,27 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 18px 24px;
+      padding: 16px 20px;
     }
 
     .logo {
       font-family: 'Space Grotesk', sans-serif;
       font-weight: 700;
-      font-size: 1.35rem;
+      font-size: 1.4rem;
       letter-spacing: -0.5px;
       color: #fff;
       text-decoration: none;
       display: flex;
-      align-items: center;
-      gap: 4px;
+      align-items: flex-start;
+      gap: 2px;
     }
 
     .logo span {
-      width: 7px;
-      height: 7px;
-      background: var(--accent-purple);
+      width: 6px;
+      height: 6px;
+      background: #ff5722;
       border-radius: 50%;
-      display: inline-block;
-      margin-bottom: 10px;
-      box-shadow: 0 0 10px var(--accent-purple);
+      margin-top: 4px;
     }
 
     .menu-btn {
@@ -129,7 +125,7 @@
       color: #0b0720;
       border: none;
       border-radius: 999px;
-      padding: 10px 20px;
+      padding: 9px 18px;
       font-family: 'Space Grotesk', sans-serif;
       font-weight: 700;
       font-size: 0.92rem;
@@ -137,20 +133,15 @@
       display: flex;
       align-items: center;
       gap: 10px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
-      transition: transform 0.2s ease;
-    }
-
-    .menu-btn:hover {
-      transform: scale(1.04);
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.45);
     }
 
     .menu-ring {
-      width: 14px;
-      height: 14px;
+      width: 15px;
+      height: 15px;
       border-radius: 50%;
       border: 2.5px solid #ff5722;
-      border-top-color: transparent;
+      border-right-color: transparent;
       display: inline-block;
       animation: spin 3s linear infinite;
     }
@@ -163,14 +154,14 @@
     .nav-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(7, 4, 21, 0.94);
+      background: rgba(6, 3, 20, 0.95);
       backdrop-filter: blur(18px);
       z-index: 200;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 24px;
+      gap: 26px;
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.35s ease;
@@ -183,32 +174,29 @@
 
     .nav-overlay a {
       font-family: 'Space Grotesk', sans-serif;
-      font-size: clamp(1.8rem, 4vw, 3rem);
+      font-size: clamp(1.9rem, 5vw, 3rem);
       font-weight: 700;
       color: #fff;
       text-decoration: none;
-      transition: color 0.2s ease, transform 0.2s ease;
     }
 
     .nav-overlay a:hover {
-      color: var(--accent-purple);
-      transform: scale(1.05);
+      color: var(--accent);
     }
 
     .close-menu {
       position: absolute;
-      top: 22px;
-      right: 26px;
+      top: 20px;
+      right: 22px;
       background: transparent;
-      border: 1px solid var(--glass-border);
+      border: 1px solid rgba(255,255,255,0.28);
       color: #fff;
       padding: 8px 18px;
       border-radius: 999px;
-      font-size: 0.9rem;
       cursor: pointer;
     }
 
-    /* Main Content Sections */
+    /* Content Sections */
     main {
       position: relative;
       z-index: 10;
@@ -216,188 +204,177 @@
 
     section {
       min-height: 100vh;
-      padding: 110px 24px 120px;
+      padding: 86px 20px 110px;
       display: flex;
       flex-direction: column;
+      justify-content: space-between;
       align-items: center;
-      justify-content: center;
       text-align: center;
-      max-width: 920px;
+      max-width: 860px;
       margin: 0 auto;
     }
 
-    .top-badge {
+    /* Hero Section */
+    #home {
+      padding-top: 88px;
+      padding-bottom: 105px;
+    }
+
+    .welcome-top {
       font-family: 'Space Grotesk', sans-serif;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       font-weight: 700;
       letter-spacing: 3px;
       text-transform: uppercase;
-      color: var(--text-muted);
-      background: rgba(157, 123, 255, 0.14);
-      border: 1px solid var(--glass-border);
-      padding: 8px 18px;
+      color: #e9d5ff;
+      background: rgba(167, 139, 250, 0.14);
+      border: 1px solid rgba(196, 181, 253, 0.28);
+      padding: 7px 16px;
       border-radius: 999px;
-      margin-bottom: 22px;
       backdrop-filter: blur(8px);
-    }h1.hero-name {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: clamp(3rem, 10vw, 6.2rem);
-      font-weight: 700;
-      line-height: 0.95;
-      letter-spacing: -2px;
-      background: linear-gradient(180deg, #ffffff 0%, #c4b5fd 55%, #7c3aed 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      text-shadow: 0 0 40px rgba(157, 123, 255, 0.35);
-      margin-bottom: 18px;
     }
 
-    .hero-sub {
-      font-size: clamp(1.05rem, 2.2vw, 1.3rem);
-      font-weight: 600;
-      color: #ede9fe;
-      margin-bottom: 20px;
+    .hero-spacer {
+      flex: 1;
+      min-height: 36vh;
     }
 
-    .glass-card {
-      background: var(--glass-bg);
-      border: 1px solid var(--glass-border);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border-radius: 24px;
-      padding: 28px 26px;
-      max-width: 720px;
+    .hero-bottom {
       width: 100%;
-      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
-    }
-
-    .intro-text {
-      font-size: clamp(1rem, 1.9vw, 1.12rem);
-      line-height: 1.75;
-      color: #f3f0ff;
-    }
-
-    .intro-text p + p {
-      margin-top: 14px;
-    }
-
-    .scroll-hint {
-      margin-top: 34px;
-      font-size: 0.85rem;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      color: var(--text-muted);
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 8px;
+      gap: 14px;
+    }
+
+    .scroll-cue {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.8rem;
+      letter-spacing: 1.5px;
+      color: rgba(255,255,255,0.85);
+      text-transform: uppercase;
     }
 
     .scroll-line {
       width: 1px;
-      height: 36px;
-      background: linear-gradient(to bottom, #c4b5fd, transparent);
+      height: 32px;
+      background: linear-gradient(to bottom, #ffffff, transparent);
     }
 
-    /* Section Headings */
-    .section-kicker {
+    .intro-card {
+      background: rgba(9, 5, 28, 0.56);
+      border: 1px solid rgba(196, 181, 253, 0.22);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-radius: 20px;
+      padding: 18px 20px;
+      max-width: 650px;
+      width: 100%;
+      line-height: 1.6;
+      font-size: clamp(0.92rem, 1.8vw, 1.03rem);
+      color: #f5f3ff;
+      box-shadow: 0 16px 40px rgba(0,0,0,0.4);
+    }
+
+    .intro-card strong {
+      color: #fff;
+      font-size: 1.06em;
+    }
+
+    /* Other Sections */
+    .story-section {
+      justify-content: flex-end;
+      padding-bottom: 112px;
+    }
+
+    .kicker {
       font-family: 'Space Grotesk', sans-serif;
       font-size: 0.85rem;
       font-weight: 700;
-      letter-spacing: 2.5px;
+      letter-spacing: 2px;
       text-transform: uppercase;
-      color: var(--accent-purple);
-      margin-bottom: 10px;
+      color: #e9d5ff;
+      margin-bottom: 6px;
+      text-shadow: 0 2px 12px rgba(0,0,0,0.8);
     }
 
-    h2.section-title {
+    h2.title {
       font-family: 'Space Grotesk', sans-serif;
-      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-size: clamp(1.7rem, 4.4vw, 2.6rem);
       font-weight: 700;
+      line-height: 1.18;
+      margin-bottom: 16px;
       color: #ffffff;
-      margin-bottom: 24px;
-      line-height: 1.15;
+      text-shadow: 0 4px 20px rgba(0,0,0,0.85);
     }
 
-    /* Skills Grid */
-    .skills-grid {
+    .skills-wrap {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 14px;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
       width: 100%;
+      max-width: 680px;
+      margin-bottom: 12px;
+    }
+
+    .skill-pill {
+      background: rgba(12, 8, 34, 0.65);
+      border: 1px solid rgba(196, 181, 253, 0.28);
+      backdrop-filter: blur(10px);
+      border-radius: 14px;
+      padding: 12px 14px;
       text-align: left;
     }
 
-    .skill-item {
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(196, 181, 253, 0.22);
-      border-radius: 16px;
-      padding: 18px 20px;
-      transition: transform 0.25s ease, border-color 0.25s ease;
-    }
-
-    .skill-item:hover {
-      transform: translateY(-4px);
-      border-color: var(--accent-purple);
-    }
-
-    .skill-name {
+    .skill-pill b {
+      display: block;
       font-family: 'Space Grotesk', sans-serif;
-      font-weight: 700;
-      font-size: 1.05rem;
+      font-size: 0.94rem;
       color: #fff;
     }
 
-    .skill-level {
-      font-size: 0.88rem;
-      color: var(--text-muted);
-      margin-top: 4px;
+    .skill-pill span {
+      font-size: 0.78rem;
+      color: var(--text-soft);
     }
 
-    /* Project Card */
-    .project-title {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 1.55rem;
-      font-weight: 700;
-      color: #fff;
-      margin-bottom: 10px;
+    .tap-note {
+      font-size: 0.8rem;
+      color: rgba(233, 213, 255, 0.82);
+      margin-top: 6px;
+      letter-spacing: 0.4px;
     }
 
-    .goal-quote {
-      font-size: clamp(1.15rem, 2.6vw, 1.5rem);
-      line-height: 1.65;
-      color: #f5f3ff;
-      font-weight: 500;
-    }
-
-    /* Bottom Floating Bar (Video Style) */
+    /* Bottom Floating Pill */
     .bottom-bar {
       position: fixed;
-      bottom: 18px;
+      bottom: 16px;
       left: 50%;
       transform: translateX(-50%);
-      width: calc(100% - 32px);
-      max-width: 520px;
+      width: calc(100% - 28px);
+      max-width: 460px;
       z-index: 100;
-      background: rgba(12, 8, 30, 0.78);
+      background: rgba(10, 7, 26, 0.82);
       backdrop-filter: blur(16px);
-      border: 1px solid rgba(167, 139, 250, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.16);
       border-radius: 999px;
-      padding: 7px 8px 7px 18px;
+      padding: 6px 7px 6px 18px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.5);
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.55);
     }
 
     .next-link {
-      color: #e9d5ff;
+      color: #d8ccff;
       text-decoration: none;
-      font-size: 0.88rem;
+      font-size: 0.85rem;
       display: flex;
       align-items: center;
       gap: 8px;
-      font-weight: 500;
     }
 
     .next-link strong {
@@ -411,23 +388,9 @@
       text-decoration: none;
       font-family: 'Space Grotesk', sans-serif;
       font-weight: 700;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       padding: 9px 20px;
       border-radius: 999px;
-      transition: transform 0.2s ease;
-    }
-
-    .email-pill:hover {
-      transform: scale(1.05);
-    }
-
-    @media (max-width: 600px) {
-      .glass-card {
-        padding: 22px 18px;
-      }
-      section {
-        padding: 96px 18px 110px;
-      }
     }
   </style>
 </head>
@@ -439,7 +402,7 @@
     <div class="loader-count" id="loader-count">0</div>
   </div>
 
-  <!-- Rotating Earth, Galaxy & Particles Canvas -->
+  <!-- Single Particle Morph Canvas -->
   <canvas id="space-canvas"></canvas>
 
   <!-- Header -->
@@ -460,123 +423,90 @@
   </div>
 
   <main>
-    <!-- 1. HERO / INTRO -->
+    <!-- 1. HERO -->
     <section id="home">
-      <div class="top-badge">WELCOME TO MY SPACE ✨</div>
-      <h1 class="hero-name">SADIA ASIF</h1>
-      <p class="hero-sub">First-Semester BSIT Student • Explorer of Tech &amp; Creativity</p>
-
-      <div class="glass-card">
-        <div class="intro-text">
-          <p><strong>Hi, I'm Sadia Asif!</strong></p>
-          <p>I'm a First-Semester BSIT student, exploring the world of technology, creativity, and innovation.</p>
-          <p>I love learning new things and developing my skills. I'm currently learning Graphic Designing, have basic knowledge of Digital Marketing, and I'm also beginning my journey in Python programming.</p>
+      <div class="welcome-top">WELCOME TO MY SPACE ✨</div>
+      <div class="hero-spacer"></div>
+      <div class="hero-bottom">
+        <div class="scroll-cue">
+          <div class="scroll-line"></div>
+          <span>Scroll</span>
         </div>
-      </div>
-
-      <div class="scroll-hint">
-        <span>Scroll to explore</span>
-        <div class="scroll-line"></div>
+        <div class="intro-card">
+          <p><strong>Hi, I'm Sadia Asif!</strong> First-Semester BSIT student, exploring the world of technology, creativity, and innovation. Currently learning Graphic Designing, have basic knowledge of Digital Marketing, and beginning my journey in Python programming.</p>
+        </div>
       </div>
     </section>
 
-    <!-- 2. SKILLS (Rotating Earth & Galaxy Ring behind) -->
-    <section id="skills">
-      <div class="section-kicker">What I'm Building</div>
-      <h2 class="section-title">MY SKILLS</h2>
-
-      <div class="glass-card">
-        <div class="skills-grid">
-          <div class="skill-item">
-            <div class="skill-name">Graphic Designing</div>
-            <div class="skill-level">Learning</div>
-          </div>
-          <div class="skill-item">
-            <div class="skill-name">Digital Marketing</div>
-            <div class="skill-level">Basic Knowledge</div>
-          </div>
-          <div class="skill-item">
-            <div class="skill-name">Communication Skills</div>
-            <div class="skill-level">Core Strength</div>
-          </div>
-          <div class="skill-item">
-            <div class="skill-name">Video Editing</div>
-            <div class="skill-level">Creative Skill</div>
-          </div>
-          <div class="skill-item">
-            <div class="skill-name">Python Programming</div>
-            <div class="skill-level">Beginner</div>
-          </div>
-          <div class="skill-item">
-            <div class="skill-name">Creative Thinking</div>
-            <div class="skill-level">Core Strength</div>
-          </div>
-        </div>
+    <!-- 2. SKILLS -->
+    <section id="skills" class="story-section">
+      <div class="kicker">My Skills</div>
+      <h2 class="title">Growing my toolkit step by step.</h2>
+      <div class="skills-wrap">
+        <div class="skill-pill"><b>Graphic Designing</b><span>Learning</span></div>
+        <div class="skill-pill"><b>Digital Marketing</b><span>Basic Knowledge</span></div>
+        <div class="skill-pill"><b>Communication Skills</b><span>Core Strength</span></div>
+        <div class="skill-pill"><b>Video Editing</b><span>Creative Skill</span></div>
+        <div class="skill-pill"><b>Python Programming</b><span>Beginner</span></div>
+        <div class="skill-pill"><b>Creative Thinking</b><span>Core Strength</span></div>
       </div>
+      <div class="tap-note">Tap anywhere to scatter the stars ✨</div>
     </section>
 
     <!-- 3. PROJECT -->
-    <section id="project">
-      <div class="section-kicker">Featured Work</div>
-      <h2 class="section-title">MY PROJECT</h2>
-
-      <div class="glass-card">
-        <div class="project-title">Personal Portfolio Website</div>
-        <p class="intro-text">
-          A cosmic, particle-powered personal space built to introduce myself, showcase my growing skills, and document my journey as a BSIT student.
-        </p>
+    <section id="project" class="story-section">
+      <div class="kicker">My Project</div>
+      <h2 class="title">Personal Portfolio Website</h2>
+      <div class="intro-card">
+        <p>Built to introduce myself, showcase my skills, and represent my journey as a First-Semester BSIT student with an interactive space theme.</p>
       </div>
+      <div class="tap-note">Tap anywhere to scatter the stars ✨</div>
     </section>
 
-    <!-- 4. GOAL (Spiral Galaxy Vortex behind) -->
-    <section id="goal">
-      <div class="section-kicker">Looking Ahead</div>
-      <h2 class="section-title">MY GOAL</h2>
-
-      <div class="glass-card">
-        <p class="goal-quote">
-          “To explore new technologies, improve my skills, gain experience, and become a skilled IT professional.”
-        </p>
-      </div>
+    <!-- 4. GOAL -->
+    <section id="goal" class="story-section">
+      <div class="kicker">My Goal</div>
+      <h2 class="title">To explore new technologies, improve my skills, gain experience, and become a skilled IT professional.</h2>
+      <div class="tap-note">Tap anywhere to scatter the stars ✨</div>
     </section>
   </main>
 
-  <!-- Bottom Navigation Bar -->
+  <!-- Bottom Floating Bar -->
   <div class="bottom-bar">
     <a href="#skills" class="next-link" id="next-btn">
       <span>Next</span> <strong id="next-label">My Skills ↓</strong>
     </a>
-    <!-- Apna email yahan change kar sakti hain -->
+    <!-- Apna email address yahan daalein -->
     <a href="mailto:youremail@example.com" class="email-pill">Email</a>
   </div>
 
   <script>
-    // Loader Counter
+    // 1. Loader Counter (0 -> 100)
     let count = 0;
     const loader = document.getElementById('loader');
     const loaderCount = document.getElementById('loader-count');
-    const loadInterval = setInterval(() => {
-      count += Math.floor(Math.random() * 14) + 6;
+    const loadTimer = setInterval(() => {
+      count += Math.floor(Math.random() * 14) + 7;
       if (count >= 100) {
         count = 100;
         loaderCount.textContent = count;
-        clearInterval(loadInterval);
-        setTimeout(() => loader.classList.add('hidden'), 280);
+        clearInterval(loadTimer);
+        setTimeout(() => loader.classList.add('hidden'), 260);
       } else {
         loaderCount.textContent = count;
       }
-    }, 55);
+    }, 50);
 
-    // Menu Toggle
+    // 2. Menu Toggle
     const overlay = document.getElementById('nav-overlay');
     document.getElementById('open-menu').onclick = () => overlay.classList.add('open');
     document.getElementById('close-menu').onclick = () => overlay.classList.remove('open');
-    document.querySelectorAll('.nav-item').forEach(a => {
-      a.onclick = () => overlay.classList.remove('open');
+    document.querySelectorAll('.nav-item').forEach(el => {
+      el.onclick = () => overlay.classList.remove('open');
     });
 
-    // Dynamic "Next" button label based on scroll
-    const sections = [
+    // 3. Dynamic Next Button
+    const secMap = [
       { id: 'home', next: '#skills', label: 'My Skills ↓' },
       { id: 'skills', next: '#project', label: 'My Project ↓' },
       { id: 'project', next: '#goal', label: 'My Goal ↓' },
@@ -585,161 +515,295 @@
     const nextBtn = document.getElementById('next-btn');
     const nextLabel = document.getElementById('next-label');
 
-    window.addEventListener('scroll', () => {
-      const scrollPos = window.scrollY + window.innerHeight * 0.45;
-      for (const s of sections) {
-        const el = document.getElementById(s.id);
-        if (scrollPos >= el.offsetTop && scrollPos < el.offsetTop + el.offsetHeight) {
-          nextBtn.setAttribute('href', s.next);
-          nextLabel.textContent = s.label;
-          break;
-        }
-      }
-    });
-
-    // Space Canvas: Twinkling Stars + Rotating Earth + Galaxy Ring + Vortex
+    // 4. Single Particle System
     const canvas = document.getElementById('space-canvas');
     const ctx = canvas.getContext('2d');
-    let W, H, stars = [], earthPts = [], ringPts = [], vortexPts = [];
+    const COUNT = 4200;
+
+    let W = window.innerWidth;
+    let H = window.innerHeight;
+    let particles = [];
+    let bgStars = [];
+
+    const shapes = {
+      text: [],
+      planet: [],
+      eclipse: [],
+      vortex: []
+    };
 
     function resize() {
       W = canvas.width = window.innerWidth;
       H = canvas.height = window.innerHeight;
-    }
-    window.addEventListener('resize', resize);
-    resize();
-
-    // Background Stars
-    for (let i = 0; i < 240; i++) {
-      stars.push({
-        x: Math.random() * W,
-        y: Math.random() * H,
-        r: Math.random() * 1.6 + 0.3,
-        alpha: Math.random(),
-        speed: Math.random() * 0.015 + 0.005,
-        color: Math.random() > 0.3 ? '#e9d5ff' : '#93c5fd'
-      });
+      buildAllShapes();
     }
 
-    // 3D Rotating Earth/Planet sphere particles
-    for (let i = 0; i < 650; i++) {
-      const theta = Math.random() * Math.PI * 2;
-      const phi = Math.acos((Math.random() * 2) - 1);
-      earthPts.push({ theta, phi, size: Math.random() * 1.7 + 0.6 });
-    }
+    function buildTextPoints() {
+      const off = document.createElement('canvas');
+      off.width = W;
+      off.height = H;
+      const octx = off.getContext('2d');
 
-    // Galaxy Ring particles around Earth
-    for (let i = 0; i < 420; i++) {
-      const angle = Math.random() * Math.PI * 2;
-      const dist = 1.35 + Math.random() * 0.95;
-      const yOff = (Math.random() - 0.5) * 0.14;
-      ringPts.push({ angle, dist, yOff, size: Math.random() * 1.6 + 0.5 });
-    }
+      const fontSize = Math.min(W * 0.25, H * 0.16, 175);
+      octx.fillStyle = '#ffffff';
+      octx.textAlign = 'center';
+      octx.textBaseline = 'middle';
+      octx.font = `700 ${fontSize}px "Space Grotesk", sans-serif`;
 
-    // Spiral Galaxy Vortex
-    for (let i = 0; i < 500; i++) {
-      const angle = Math.random() * Math.PI * 2;
-      const radius = 55 + Math.random() * 340;
-      vortexPts.push({
-        angle,
-        radius,
-        speed: 0.002 + (120 / (radius + 40)) * 0.003,
-        size: Math.random() * 2 + 0.5
-      });
-    }
+      const centerY = H * 0.39;
+      octx.fillText('SADIA', W / 2, centerY - fontSize * 0.48);
+      octx.fillText('ASIF', W / 2, centerY + fontSize * 0.50);
 
-    let t = 0;
-    let mouseX = 0, mouseY = 0;
-    window.addEventListener('mousemove', e => {
-      mouseX = (e.clientX / W - 0.5) * 24;
-      mouseY = (e.clientY / H - 0.5) * 24;
-    });
+      const data = octx.getImageData(0, 0, W, H).data;
+      const step = W < 600 ? 3 : 4;
+      const pts = [];
 
-    function draw() {
-      ctx.clearRect(0, 0, W, H);
-      t += 0.006;
-
-      // Scroll progress (0 -> 1)
-      const maxScroll = Math.max(1, document.body.scrollHeight - H);
-      const progress = Math.min(1, window.scrollY / maxScroll);
-
-      // 1. Twinkling Stars
-      for (const s of stars) {
-        s.alpha += s.speed;
-        const a = 0.25 + Math.abs(Math.sin(s.alpha)) * 0.75;
-        ctx.globalAlpha = a;
-        ctx.fillStyle = s.color;
-        ctx.beginPath();
-        ctx.arc((s.x + mouseX * 0.3 + W) % W, (s.y + mouseY * 0.3 + H) % H, s.r, 0, Math.PI * 2);
-        ctx.fill();
-      }
-      ctx.globalAlpha = 1;const cx = W / 2 + mouseX * 0.5;
-      const cy = H / 2 + mouseY * 0.5;
-
-      // 2. Rotating Earth & Galaxy Ring (strongest in Hero -> Project)
-      const earthOpacity = Math.max(0.18, 1 - Math.abs(progress - 0.38) * 1.45);
-      const earthRadius = Math.min(W, H) * 0.21;
-
-      // Soft Planet Core Glow
-      const grad = ctx.createRadialGradient(cx, cy, earthRadius * 0.2, cx, cy, earthRadius * 1.45);
-      grad.addColorStop(0, `rgba(124, 58, 237, ${0.18 * earthOpacity})`);
-      grad.addColorStop(0.6, `rgba(56, 189, 248, ${0.08 * earthOpacity})`);
-      grad.addColorStop(1, 'rgba(0,0,0,0)');
-      ctx.fillStyle = grad;
-      ctx.beginPath();
-      ctx.arc(cx, cy, earthRadius * 1.45, 0, Math.PI * 2);
-      ctx.fill();
-
-      // Earth Sphere Particles
-      for (const p of earthPts) {
-        const th = p.theta + t * 0.7;
-        const x3 = Math.sin(p.phi) * Math.cos(th);
-        const y3 = Math.cos(p.phi);
-        const z3 = Math.sin(p.phi) * Math.sin(th);
-        const scale = 0.75 + (z3 + 1) * 0.25;
-        const px = cx + x3 * earthRadius;
-        const py = cy + y3 * earthRadius;
-        const depthAlpha = ((z3 + 1) / 2) * 0.85 * earthOpacity;
-
-        ctx.fillStyle = z3 > 0 ? `rgba(196, 181, 253, ${depthAlpha})` : `rgba(96, 165, 250, ${depthAlpha * 0.6})`;
-        ctx.beginPath();
-        ctx.arc(px, py, p.size * scale, 0, Math.PI * 2);
-        ctx.fill();
-      }
-
-      // Tilted Galaxy Ring
-      for (const r of ringPts) {
-        const ang = r.angle + t * 0.45;
-        const x3 = Math.cos(ang) * r.dist;
-        const z3 = Math.sin(ang) * r.dist;
-        const y3 = r.yOff + z3 * 0.24;
-        const px = cx + x3 * earthRadius;
-        const py = cy + y3 * earthRadius;
-        const a = (0.35 + (z3 + 1) * 0.3) * earthOpacity;
-
-        ctx.fillStyle = `rgba(233, 213, 255, ${a})`;
-        ctx.beginPath();
-        ctx.arc(px, py, r.size, 0, Math.PI * 2);
-        ctx.fill();
-      }
-
-      // 3. Spiral Galaxy Vortex (fades in near the Goal section)
-      const vortexOpacity = Math.max(0, (progress - 0.55) * 2.2);
-      if (vortexOpacity > 0.02) {
-        for (const v of vortexPts) {
-          v.angle += v.speed;
-          const px = cx + Math.cos(v.angle) * v.radius;
-          const py = cy + Math.sin(v.angle) * v.radius * 0.75;
-          ctx.fillStyle = `rgba(167, 139, 250, ${Math.min(0.85, vortexOpacity * 0.65)})`;
-          ctx.beginPath();
-          ctx.arc(px, py, v.size, 0, Math.PI * 2);
-          ctx.fill();
+      for (let y = 0; y < H; y += step) {
+        for (let x = 0; x < W; x += step) {
+          if (data[(y * W + x) * 4 + 3] > 140) {
+            pts.push({ x, y });
+          }
         }
       }
 
-      requestAnimationFrame(draw);
+      shapes.text = [];
+      for (let i = 0; i < COUNT; i++) {
+        if (pts.length > 0) {
+          const p = pts[i % pts.length];
+          shapes.text.push({
+            x: p.x + (Math.random() - 0.5) * 3,
+            y: p.y + (Math.random() - 0.5) * 3
+          });
+        } else {
+          shapes.text.push({ x: Math.random() * W, y: Math.random() * H });
+        }
+      }
     }
-    draw();
+
+    function buildPlanetPoints() {
+      const cx = W / 2;
+      const cy = H * 0.36;
+      const r = Math.min(W, H) * 0.17;
+      shapes.planet = [];
+
+      for (let i = 0; i < COUNT; i++) {
+        if (i < COUNT * 0.28) {
+          const a = Math.random() * Math.PI * 2;
+          const rad = r * (0.98 + (Math.random() - 0.5) * 0.05);
+          shapes.planet.push({
+            x: cx + Math.cos(a) * rad,
+            y: cy + Math.sin(a) * rad
+          });
+        } else {
+          const t = (Math.random() - 0.5) * W * 1.15;
+          const curveY = Math.sin(t * 0.005) * r * 0.32 + t * 0.16;
+          const spread = (Math.random() - 0.5) * r * (0.45 + Math.abs(t) / (W * 0.8));
+          shapes.planet.push({
+            x: cx + t,
+            y: cy + curveY + spread
+          });
+        }
+      }
+    }
+
+    function buildEclipsePoints() {
+      const cx = W / 2;
+      const cy = H * 0.38;
+      const r = Math.min(W, H) * 0.16;
+      shapes.eclipse = [];
+
+      for (let i = 0; i < COUNT; i++) {
+        const a = Math.random() * Math.PI * 2;
+        if (i < COUNT * 0.38) {
+          const rad = r * (1.0 + Math.random() * 0.12);
+          shapes.eclipse.push({
+            x: cx + Math.cos(a) * rad,
+            y: cy + Math.sin(a) * rad
+          });
+        } else {
+          const rad = r * (1.2 + Math.pow(Math.random(), 1.5) * 2.8);
+          const swirl = a + rad * 0.005;
+          shapes.eclipse.push({
+            x: cx + Math.cos(swirl) * rad,
+            y: cy + Math.sin(swirl) * rad * 0.85
+          });
+        }
+      }
+    }
+
+    function buildVortexPoints() {
+      const cx = W / 2;
+      const cy = H * 0.40;
+      const maxR = Math.min(W, H) * 0.52;
+      shapes.vortex = [];
+
+      for (let i = 0; i < COUNT; i++) {
+        const arm = (i % 5) * ((Math.PI * 2) / 5);
+        const rad = 28 + Math.pow(Math.random(), 0.75) * maxR;
+        const angle = arm + rad * 0.025 + (Math.random() - 0.5) * 0.8;
+        shapes.vortex.push({
+          x: cx + Math.cos(angle) * rad,
+          y: cy + Math.sin(angle) * rad * 0.88
+        });
+      }
+    }
+
+    function buildAllShapes() {
+      buildTextPoints();
+      buildPlanetPoints();
+      buildEclipsePoints();
+      buildVortexPoints();
+    }
+
+    // Init background rotating stars
+    for (let i = 0; i < 200; i++) {
+      bgStars.push({
+        angle: Math.random() * Math.PI * 2,
+        dist: Math.random() * Math.max(window.innerWidth, window.innerHeight) * 0.85,
+        speed: 0.0005 + Math.random() * 0.0012,
+        size: Math.random() * 1.5 + 0.4,
+        alpha: Math.random()
+      });
+    }
+
+    // Init particles
+    const palette = ['#ffffff', '#e9d5ff', '#c4b5fd', '#a78bfa', '#818cf8', '#7dd3fc'];
+    for (let i = 0; i < COUNT; i++) {
+      particles.push({
+        x: Math.random() * W,
+        y: Math.random() * H,
+        vx: 0,
+        vy: 0,
+        size: Math.random() * 1.6 + 0.7,
+        color: palette[Math.floor(Math.random() * palette.length)],
+        phase: Math.random() * Math.PI * 2
+      });
+    }
+
+    window.addEventListener('resize', resize);
+    resize();
+
+    // Tap/Click anywhere to burst/scatter particles
+    window.addEventListener('pointerdown', e => {
+      const mx = e.clientX;
+      const my = e.clientY;
+      for (const p of particles) {
+        const dx = p.x - mx;
+        const dy = p.y - my;
+        const d = Math.hypot(dx, dy) || 1;
+        if (d < 260) {
+          const force = (1 - d / 260) * 16;
+          p.vx += (dx / d) * force;
+          p.vy += (dy / d) * force;
+        }
+      }
+    });
+
+    function lerp(a, b, t) {
+      return a + (b - a) * t;
+    }
+
+    let time = 0;
+    function animate() {
+      time += 0.015;
+
+      // Clear with slight cosmic fade
+      ctx.fillStyle = 'rgba(7, 4, 22, 0.38)';
+      ctx.fillRect(0, 0, W, H);
+
+      const cx = W / 2;
+      const cy = H / 2;
+
+      // 1. Draw slowly rotating background stars
+      for (const s of bgStars) {
+        s.angle += s.speed;
+        const sx = cx + Math.cos(s.angle) * s.dist;
+        const sy = cy + Math.sin(s.angle) * s.dist;
+        ctx.globalAlpha = 0.25 + Math.abs(Math.sin(time + s.alpha * 10)) * 0.65;
+        ctx.fillStyle = '#e9d5ff';
+        ctx.fillRect(sx, sy, s.size, s.size);
+      }
+      ctx.globalAlpha = 1;
+
+      // 2. Calculate scroll morph progress (0..3)
+      const maxScroll = Math.max(1, document.body.scrollHeight - H);
+      const scrollNorm = Math.min(1, window.scrollY / maxScroll);
+      const stage = scrollNorm * 3;
+
+      let fromShape = shapes.text;
+      let toShape = shapes.planet;
+      let blend = 0;
+
+      if (stage < 1) {
+        fromShape = shapes.text;
+        toShape = shapes.planet;
+        blend = stage;
+      } else if (stage < 2) {
+        fromShape = shapes.planet;
+        toShape = shapes.eclipse;
+        blend = stage - 1;
+      } else {
+        fromShape = shapes.eclipse;
+        toShape = shapes.vortex;
+        blend = stage - 2;
+      }
+
+      // Dynamic Next button update
+      const activeIdx = Math.min(3, Math.round(stage));
+      nextBtn.setAttribute('href', secMap[activeIdx].next);
+      nextLabel.textContent = secMap[activeIdx].label;
+
+      // 3. Draw dark core behind planet/eclipse/vortex
+      if (stage > 0.35) {
+        const coreR = Math.min(W, H) * (stage > 2 ? 0.08 : 0.16);
+        const coreY = stage > 2 ? H * 0.40 : H * 0.37;
+        ctx.beginPath();
+        ctx.arc(cx, coreY, coreR, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(4, 2, 12, 0.92)';
+        ctx.fill();
+      }
+
+      // 4. Update & draw morphing particles
+      const isVortex = stage > 1.85;
+      const cosR = Math.cos(time * 0.25);
+      const sinR = Math.sin(time * 0.25);
+
+      for (let i = 0; i < COUNT; i++) {
+        const p = particles[i];
+        const a = fromShape[i];
+        const b = toShape[i];
+
+        let tx = lerp(a.x, b.x, blend);
+        let ty = lerp(a.y, b.y, blend);
+
+        // Rotate galaxy vortex smoothly
+        if (isVortex) {
+          const dx = tx - cx;
+          const dy = ty - H * 0.40;
+          tx = cx + dx * cosR - dy * sinR;
+          ty = H * 0.40 + dx * sinR + dy * cosR;
+        } else {
+          // Subtle living shimmer
+          tx += Math.sin(time * 2 + p.phase) * 1.4;
+          ty += Math.cos(time * 1.8 + p.phase) * 1.4;
+        }
+
+        // Spring physics
+        p.vx += (tx - p.x) * 0.075;
+        p.vy += (ty - p.y) * 0.075;
+        p.vx *= 0.80;
+        p.vy *= 0.80;
+        p.x += p.vx;
+        p.y += p.vy;
+
+        ctx.fillStyle = p.color;
+        ctx.fillRect(p.x, p.y, p.size, p.size);
+      }
+
+      requestAnimationFrame(animate);
+    }
+
+    animate();
   </script>
 </body>
 </html>
