@@ -1,99 +1,569 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sadia Asif | Portfolio</title>
-<style>
-*{margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth}
-body{font-family:Segoe UI,sans-serif;background:#09091b;color:white}
-nav{position:fixed;top:0;width:100%;padding:20px 7%;display:flex;justify-content:space-between;align-items:center;background:#100e25dd;backdrop-filter:blur(12px);z-index:5}
-.logo{font-size:26px;font-weight:bold;color:#d0adff}
-nav a{color:white;text-decoration:none;margin-left:18px;font-size:14px}
-nav a:hover{color:#c5a0ff}
-.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;position:relative;overflow:hidden;padding:100px 20px;background:radial-gradient(ellipse at center,#29204f,#100e28 55%,#060611)}
-.stars{position:absolute;inset:0;background-image:radial-gradient(white 1px,transparent 1.5px),radial-gradient(#bfa0ff 1px,transparent 1.5px);background-size:65px 65px,105px 105px;animation:twinkle 4s infinite alternate}
-@keyframes twinkle{from{opacity:.3}to{opacity:1}}
-.content{position:relative;z-index:2}
-.earth{width:230px;height:230px;object-fit:cover;border-radius:50%;display:block;margin:0 auto 38px;animation:spin 35s linear infinite;box-shadow:0 0 25px #72baff,0 0 65px #7761df,0 0 110px #6244b5}
-@keyframes spin{to{transform:rotate(360deg)}}
-.eyebrow{color:#c7aaff;letter-spacing:4px;font-size:12px}
-h1{font-size:clamp(38px,7vw,68px);margin:16px 0}
-h1 span{color:#c9a7ff}
-.hero h2{color:#d3baff;font-size:21px;margin-bottom:18px}
-.hero p{max-width:590px;margin:auto;line-height:1.8;color:#d5cfe8}
-.btn{display:inline-block;margin-top:28px;padding:14px 28px;border-radius:30px;background:linear-gradient(100deg,#7956d5,#c08aff);color:white;text-decoration:none;font-weight:bold;box-shadow:0 0 25px #a47be766}
-section{padding:85px 8%;text-align:center}
-.heading{font-size:35px;color:#d1b2ff;margin-bottom:13px}
-.sub{color:#aaa3c5;margin-bottom:35px}
-.about{max-width:760px;margin:auto;background:#191632;border:1px solid #574779;border-radius:22px;padding:35px;line-height:1.9;color:#d9d3eb}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:22px;max-width:950px;margin:auto}
-.card{background:linear-gradient(145deg,#211c40,#111027);padding:30px 20px;border:1px solid #55447b;border-radius:20px;transition:.3s}
-.card:hover{transform:translateY(-8px);box-shadow:0 0 28px #9872df66}
-.symbol{font-size:38px;margin-bottom:15px}
-.card h3{color:#d2b5ff;margin-bottom:12px}
-.card p{color:#c1bad5;line-height:1.7;font-size:14px}
-.projects{background:#111027}
-.contact{background:radial-gradient(ellipse,#302252,#0a091b)}
-footer{text-align:center;padding:23px;background:#060610;color:#aaa3c5}
-@media(max-width:600px){nav{padding:15px 3%;flex-direction:column;gap:12px}nav a{margin:0 6px;font-size:12px}.earth{width:185px;height:185px}section{padding:65px 6%}}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sadia Asif — Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #070512;
+      --bg-2: #160c2e;
+      --fg: #f7f4ff;
+      --muted: rgba(235, 228, 255, 0.78);
+      --glass: rgba(19, 12, 38, 0.68);
+      --border: rgba(212, 184, 255, 0.22);
+      --glow: rgba(190, 132, 255, 0.55);
+      --accent: #c88cff;
+      --accent-2: #6d8dff;
+    }
+    body.light {
+      --bg: #f4f2fc;
+      --bg-2: #e6e0fa;
+      --fg: #140f2d;
+      --muted: rgba(20, 15, 45, 0.75);
+      --glass: rgba(255, 255, 255, 0.82);
+      --border: rgba(20, 15, 45, 0.14);
+      --glow: rgba(112, 72, 224, 0.22);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 25%, var(--bg-2), var(--bg) 72%);
+      color: var(--fg);
+      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+      transition: background 0.7s ease, color 0.7s ease;
+    }
+    #scene {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+    }
+    .topbar {
+      position: fixed;
+      top: 14px;
+      left: 14px;
+      right: 14px;
+      z-index: 20;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      pointer-events: none;
+    }
+    .brand-wrap {
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: var(--glass);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 16px;
+    }
+    .script-brand {
+      font-family: "Alex Brush", cursive;
+      font-size: 30px;
+      line-height: 1;
+      color: var(--fg);
+      text-shadow: 0 0 18px var(--glow);
+      white-space: nowrap;
+    }
+    .nav-links {
+      display: flex;
+      gap: 4px;
+    }
+    .nav-links button {
+      background: transparent;
+      border: 0;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 6px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: color 0.25s, background 0.25s;
+    }
+    .nav-links button:hover,
+    .nav-links button.active {
+      color: var(--fg);
+      background: rgba(200, 140, 255, 0.16);
+    }
+    .pill {
+      pointer-events: auto;
+      background: var(--glass);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      color: var(--fg);
+      border-radius: 999px;
+      padding: 10px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: none;
+    }
+    @media (max-width: 780px) {
+      .nav-links { display: none; }
+      .pill { display: inline-flex; align-items: center; }
+    }
+    .drawer {
+      position: fixed;
+      top: 68px;
+      right: 14px;
+      z-index: 30;
+      width: min(260px, 86vw);
+      background: var(--glass);
+      backdrop-filter: blur(18px);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 10px;
+      display: none;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .drawer.open { display: flex; }
+    .drawer button {
+      text-align: left;
+      background: transparent;
+      border: 0;
+      color: var(--fg);
+      padding: 11px 14px;
+      border-radius: 12px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .drawer button.active,
+    .drawer button:hover {
+      background: rgba(200, 140, 255, 0.2);
+    }
+    .hud {
+      position: fixed;
+      inset: 0;
+      z-index: 6;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 86px 20px 96px;
+      overflow-y: auto;
+      pointer-events: none;
+    }
+    .stage {
+      width: min(820px, 94vw);
+      pointer-events: auto;
+      animation: stageIn 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes stageIn {
+      from { opacity: 0; transform: translateY(18px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .eyebrow {
+      font-size: 12px;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+    .hero-title {
+      font-size: clamp(36px, 8vw, 72px);
+      line-height: 1.05;
+      font-weight: 700;
+      text-shadow: 0 0 28px var(--glow);
+    }
+    .hero-script {
+      font-family: "Alex Brush", cursive;
+      font-size: clamp(56px, 12vw, 108px);
+      font-weight: 400;
+      color: #f2dcff;
+      display: inline-block;
+      margin-left: 6px;
+      text-shadow: 0 0 32px rgba(212, 136, 255, 0.85);
+    }
+    .section-title {
+      font-size: clamp(30px, 6vw, 52px);
+      font-weight: 800;
+      line-height: 1.1;
+      text-shadow: 0 0 26px var(--glow);
+      margin-bottom: 18px;
+    }
+    .lead {
+      margin: 16px auto 0;
+      max-width: 620px;
+      font-size: clamp(15px, 2.5vw, 19px);
+      line-height: 1.65;
+      color: var(--muted);
+    }
+    .cta-btn {
+      margin-top: 24px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 0;
+      border-radius: 999px;
+      padding: 13px 26px;
+      font-size: 15px;
+      font-weight: 600;
+      color: #ffffff;
+      background: linear-gradient(135deg, var(--accent-2), #9b5de5);
+      box-shadow: 0 10px 30px rgba(124, 92, 255, 0.45);
+      cursor: pointer;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .cta-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 36px rgba(155, 93, 229, 0.6);
+    }
+    .glass-box {
+      margin: 0 auto;
+      max-width: 680px;
+      background: var(--glass);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 26px 24px;
+      font-size: clamp(15px, 2.4vw, 18px);
+      line-height: 1.75;
+      color: var(--muted);
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.22);
+    }
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-top: 8px;
+      text-align: center;
+    }
+    .card {
+      background: var(--glass);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px 18px;
+      transition: transform 0.3s ease, border-color 0.3s ease;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(214, 168, 255, 0.55);
+    }
+    .card h3 {
+      font-size: 19px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .card p {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    .contact-link {
+      display: inline-block;
+      margin-top: 16px;
+      color: var(--fg);
+      font-weight: 600;
+      text-decoration: none;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 2px;
+    }
+    body.light .card,
+    body.light .glass-box {
+      background: rgba(255, 255, 255, 0.88);
+    }
+    .dock {
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 20;
+      display: flex;
+      gap: 8px;
+      background: var(--glass);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      padding: 7px;
+      border-radius: 999px;
+    }
+    .dock button, .dock a {
+      text-decoration: none;
+      border: 0;
+      border-radius: 999px;
+      padding: 10px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--fg);
+      background: transparent;
+      white-space: nowrap;
+    }
+    .dock .cta {
+      background: linear-gradient(135deg, var(--accent-2), #9b5de5);
+      color: #ffffff;
+    }
+  </style>
 </head>
 <body>
-<nav>
-<div class="logo">Sadia.</div>
-<div>
-<a href="#home">Home</a>
-<a href="#about">About</a>
-<a href="#skills">Skills</a>
-<a href="#projects">Projects</a>
-<a href="#contact">Contact</a>
-</div>
-</nav>
+  <canvas id="scene"></canvas>
 
-<header class="hero" id="home">
-<div class="stars"></div>
-<div class="content">
-<img class="earth" src="https://commons.wikimedia.org/wiki/Special:FilePath/Blue_Marble_2022.jpg" alt="Planet Earth">
-<div class="eyebrow">WELCOME TO MY DIGITAL UNIVERSE</div>
-<h1>Hi, I'm <span>Sadia Asif</span></h1>
-<h2>BSIT Student | Creative Learner</h2>
-<p>Exploring creativity, discovering new ideas and building my journey in technology, graphic designing and marketing.</p>
-<a class="btn" href="#about">Explore My World ↓</a>
-</div>
-</header>
+  <header class="topbar">
+    <div class="brand-wrap">
+      <span class="script-brand">Sadia Asif</span>
+      <nav class="nav-links" id="desktopNav"></nav>
+    </div>
+    <button class="pill" id="menuBtn" type="button">Menu</button>
+  </header>
 
-<section id="about">
-<h2 class="heading">About Me</h2>
-<p class="sub">A little introduction about myself</p>
-<div class="about">
-I am Sadia Asif, an Information Technology student at The Islamia University of Bahawalpur. I have an interest in graphic designing and marketing. I enjoy exploring creative ideas and learning new things every day.
-</div>
-</section>
+  <nav class="drawer" id="drawer"></nav>
 
-<section id="skills">
-<h2 class="heading">My Skills</h2>
-<p class="sub">My creative interests</p>
-<div class="cards">
-<div class="card"><div class="symbol">🎨</div><h3>Graphic Designing</h3><p>Beginner · Exploring creative designs</p></div>
-<div class="card"><div class="symbol">📈</div><h3>Marketing</h3><p>Beginner · Learning marketing concepts</p></div>
-</div>
-</section>
+  <main class="hud">
+    <section class="stage" id="stage"></section>
+  </main>
 
-<section class="projects" id="projects">
-<h2 class="heading">My Projects</h2>
-<p class="sub">My learning journey</p>
-<div class="cards">
-<div class="card"><div class="symbol">🌍</div><h3>Personal Portfolio</h3><p>My personal portfolio website.</p></div>
-<div class="card"><div class="symbol">✨</div><h3>Creative Exploration</h3><p>Exploring graphic design and creative ideas.</p></div>
-</div>
-</section>
+  <div class="dock">
+    <button id="prevBtn" type="button">Prev</button>
+    <button id="nextBtn" type="button">Next: <span id="nextLabel">About</span></button>
+    <a class="cta" href="https://github.com/sadia2029" target="_blank" rel="noopener">GitHub</a>
+  </div>
 
-<section class="contact" id="contact">
-<h2 class="heading">Thank You!</h2>
-<p class="sub">Learning today, creating tomorrow.</p>
-<a class="btn" href="#home">Back to Top ↑</a>
-</section>
-<footer>© 2027 Sadia Asif | Personal Portfolio</footer>
+  <script type="module">
+    import * as THREE from "https://esm.sh/three@0.169.0";
+
+    const SECTIONS = [
+      { id: "home", nav: "Home", shape: "earth", light: false },
+      { id: "about", nav: "About", shape: "galaxy", light: false },
+      { id: "skills", nav: "Skills", shape: "helix", light: false },
+      { id: "projects", nav: "Projects", shape: "blackhole", light: false },
+      { id: "contact", nav: "Contact", shape: "scatter", light: true }
+    ];
+
+    const stage = document.getElementById("stage");
+    const desktopNav = document.getElementById("desktopNav");
+    const drawer = document.getElementById("drawer");
+    const menuBtn = document.getElementById("menuBtn");
+    const nextLabel = document.getElementById("nextLabel");
+
+    let currentIdx = 0;
+
+    function renderSection(idx) {
+      currentIdx = (idx + SECTIONS.length) % SECTIONS.length;
+      const sec = SECTIONS[currentIdx];
+
+      document.body.classList.toggle("light", sec.light);
+      stage.style.animation = "none";
+      void stage.offsetWidth;
+      stage.style.animation = "stageIn 0.55s cubic-bezier(0.22, 1, 0.36, 1)";
+
+      if (sec.id === "home") {
+        stage.innerHTML = `
+          <div class="eyebrow">Hello; Welcome to My World</div>
+          <h1 class="hero-title">I'm <span class="hero-script">Sadia Asif</span></h1>
+          <p class="lead">A BSIT student exploring the world of technology, creativity and digital innovation. Learning new skills and turning ideas into possibilities.</p>
+          <button class="cta-btn" id="discoverBtn" type="button">Discover My World &#10022;</button>
+        `;
+        document.getElementById("discoverBtn").onclick = () => goTo(1);
+      } else if (sec.id === "about") {
+        stage.innerHTML = `
+          <h2 class="section-title">About Me</h2>
+          <div class="glass-box">
+            My name is Sadia Asif. I am a BSIT student with an interest in technology, creativity and learning. I am exploring programming, web development and digital tools. My goal is to improve my knowledge, develop new skills and create meaningful digital projects.
+          </div>
+        `;
+      } else if (sec.id === "skills") {
+        stage.innerHTML = `
+          <h2 class="section-title">My Skills &amp; Interests</h2>
+          <div class="cards-grid">
+            <div class="card"><h3>HTML</h3><p>Learning web page structure</p></div>
+            <div class="card"><h3>CSS</h3><p>Exploring web design</p></div>
+            <div class="card"><h3>Python</h3><p>Learning programming basics</p></div>
+            <div class="card"><h3>Graphic Designing</h3><p>Creative design interest</p></div>
+            <div class="card"><h3>Creative Thinking</h3><p>Exploring new ideas</p></div>
+            <div class="card"><h3>Technology</h3><p>Continuous learning</p></div>
+          </div>
+        `;
+      } else if (sec.id === "projects") {
+        stage.innerHTML = `
+          <h2 class="section-title">My Projects</h2>
+          <div class="cards-grid">
+            <div class="card"><h3>My Portfolio Website</h3><p>A personal website created with HTML and CSS to introduce myself and showcase my learning journey.</p></div>
+            <div class="card"><h3>Python Practice</h3><p>Beginner Python practice programs created while learning programming fundamentals.</p></div>
+            <div class="card"><h3>Creative Ideas</h3><p>Exploring creative concepts, digital design and new technology.</p></div>
+          </div>
+        `;
+      } else {
+        stage.innerHTML = `
+          <h2 class="section-title">Contact Me</h2>
+          <div class="glass-box">
+            Thank you for visiting my digital universe. I am always interested in learning, exploring and discovering new possibilities.
+            <div><a class="contact-link" href="https://github.com/sadia2029" target="_blank" rel="noopener">GitHub: github.com/sadia2029</a></div>
+          </div>
+        `;
+      }
+
+      [...desktopNav.children].forEach((b, i) => b.classList.toggle("active", i === currentIdx));
+      [...drawer.children].forEach((b, i) => b.classList.toggle("active", i === currentIdx));
+
+      const nextSec = SECTIONS[(currentIdx + 1) % SECTIONS.length];
+      nextLabel.textContent = nextSec.nav;
+      targetPos.set(shapes[sec.shape]);
+      earthMesh.visible = sec.shape === "earth";
+      mat.color.setHex(sec.light ? 0x5c3fd6 : 0xd3a8ff);
+    }
+
+    SECTIONS.forEach((s, i) => {
+      const b1 = document.createElement("button");
+      b1.type = "button";
+      b1.textContent = s.nav;
+      b1.onclick = () => goTo(i);
+      desktopNav.appendChild(b1);
+
+      const b2 = document.createElement("button");
+      b2.type = "button";
+      b2.textContent = `${i + 1}. ${s.nav}`;
+      b2.onclick = () => { goTo(i); drawer.classList.remove("open"); };
+      drawer.appendChild(b2);
+    });
+
+    menuBtn.onclick = () => drawer.classList.toggle("open");
+
+    // === THREE.JS PARTICLES + EARTH ===
+    const COUNT = 16000;
+    const canvas = document.getElementById("scene");
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setSize(window.innerWidth, window.innerHeight);
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(55, window.innerWidth / window.innerHeight, 0.1, 100);
+    camera.position.z = 5.4;
+
+    const currentPos = new Float32Array(COUNT * 3);
+    const targetPos = new Float32Array(COUNT * 3);
+
+    function makeShape(type) {
+      const arr = new Float32Array(COUNT * 3);
+      for (let i = 0; i < COUNT; i++) {
+        const i3 = i * 3;
+        const u = Math.random();
+        const v = Math.random();
+        let x = 0, y = 0, z = 0;
+
+        if (type === "earth") {
+          if (i < COUNT * 0.45) {
+            const theta = u * Math.PI * 2;
+            const phi = Math.acos(2 * v - 1);
+            const r = 1.68 + (Math.random() - 0.5) * 0.25;
+            x = r * Math.sin(phi) * Math.cos(theta);
+            y = r * Math.cos(phi);
+            z = r * Math.sin(phi) * Math.sin(theta);
+          } else {
+            x = (Math.random() - 0.5) * 14;
+            y = (Math.random() - 0.5) * 10;
+            z = (Math.random() - 0.5) * 10 - 2;
+          }
+        } else if (type === "galaxy") {
+          const arm = i % 3;
+          const r = Math.pow(u, 0.72) * 3.8;
+          const angle = r * 2.1 + (arm * Math.PI * 2) / 3 + (Math.random() - 0.5) * 0.45;
+          x = Math.cos(angle) * r;
+          z = Math.sin(angle) * r;
+          y = (Math.random() - 0.5) * (0.7 / (1 + r * 0.35));
+        } else if (type === "helix") {
+          const t = (u - 0.5) * 8;
+          const strand = i % 2 === 0 ? 0 : Math.PI;
+          const r = 1.1 + (Math.random() - 0.5) * 0.22;
+          x = Math.cos(t * 1.35 + strand) * r;
+          y = t * 0.55;
+          z = Math.sin(t * 1.35 + strand) * r;
+        } else if (type === "blackhole") {
+          const r = 1.2 + Math.pow(u, 1.45) * 2.8;
+          const a = v * Math.PI * 2;
+          x = Math.cos(a) * r;
+          y = Math.sin(a) * r * 0.36;
+          z = (Math.random() - 0.5) * 0.32;
+        } else {
+          x = (Math.random() - 0.5) * 11;
+          y = (Math.random() - 0.5) * 7.5;
+          z = (Math.random() - 0.5) * 6;
+        }
+        arr[i3] = x; arr[i3 + 1] = y; arr[i3 + 2] = z;
+      }
+      return arr;
+    }
+
+    const shapes = Object.fromEntries(
+      ["earth", "galaxy", "helix", "blackhole", "scatter"].map(k => [k, makeShape(k)])
+    );
+
+    const geo = new THREE.BufferGeometry();
+    currentPos.set(shapes.earth);
+    targetPos.set(shapes.earth);
+    geo.setAttribute("position", new THREE.BufferAttribute(currentPos, 3));
+
+    const mat = new THREE.PointsMaterial({
+      color: 0xd3a8ff,
+      size: 0.036,
+      transparent: true,
+      opacity: 0.88
+    });
+    const points = new THREE.Points(geo, mat);
+    scene.add(points);
+
+    // Subtle Earth globe in Home section
+    const loader = new THREE.TextureLoader();
+    const earthTex = loader.load("https://threejs.org/examples/textures/planets/earth_atmos_2048.jpg");
+    const earthMesh = new THREE.Mesh(
+      new THREE.SphereGeometry(1.18, 48, 48),
+      new THREE.MeshBasicMaterial({ map: earthTex, transparent: true, opacity: 0.86 })
+    );
+    earthMesh.position.set(0, -1.85, 0);
+    scene.add(earthMesh);
+
+    function goTo(idx) {
+      renderSection(idx);
+    }
+
+    renderSection(0);
+
+    document.getElementById("prevBtn").onclick = () => goTo(currentIdx - 1);
+    document.getElementById("nextBtn").onclick = () => goTo(currentIdx + 1);
+
+    let wheelLock = 0;
+    window.addEventListener("wheel", (e) => {
+      const now = Date.now();
+      if (now - wheelLock < 650) return;
+      wheelLock = now;
+      goTo(currentIdx + (e.deltaY > 0 ? 1 : -1));
+    }, { passive: true });
+
+    window.addEventListener("resize", () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+
+    const clock = new THREE.Clock();
+    function animate() {
+      requestAnimationFrame(animate);
+      const t = clock.getElapsedTime();
+      const pos = geo.attributes.position.array;
+
+      for (let i = 0; i < pos.length; i++) {
+        pos[i] += (targetPos[i] - pos[i]) * 0.045;
+      }
+      geo.attributes.position.needsUpdate = true;
+
+      points.rotation.y = t * 0.12;
+      earthMesh.rotation.y = t * 0.25;
+      renderer.render(scene, camera);
+    }
+    animate();
+  </script>
 </body>
 </html>
