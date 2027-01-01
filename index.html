@@ -60,7 +60,8 @@
       align-items: center;
       gap: 10px;
       pointer-events: none;
-    }.brand-wrap {
+    }
+    .brand-wrap {
       pointer-events: auto;
       display: flex;
       align-items: center;
@@ -88,8 +89,7 @@
     .nav-links {
       display: flex;
       gap: 4px;
-    }
-    .nav-links button {
+    }.nav-links button {
       background: transparent;
       border: 0;
       color: var(--muted);
@@ -152,7 +152,8 @@
       font-size: 14px;
       font-weight: 500;
       cursor: pointer;
-    }.drawer button.active,
+    }
+    .drawer button.active,
     .drawer button:hover {
       background: rgba(211, 158, 255, 0.24);
     }
@@ -211,8 +212,7 @@
       font-weight: 800;
       color: var(--fg);
       text-shadow: var(--text-shadow);
-    }
-    .hero-script {
+    }.hero-script {
       font-family: "Alex Brush", cursive;
       font-size: clamp(54px, 11.5vw, 104px);
       font-weight: 400;
@@ -234,15 +234,18 @@
     .hero-bio {
       margin: 18px auto 0;
       max-width: 640px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(214, 178, 255, 0.22);
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(214, 178, 255, 0.26);
       border-radius: 18px;
-      padding: 16px 20px;
-      font-size: clamp(15px, 2.4vw, 18px);
-      line-height: 1.72;
+      padding: 18px 22px;
+      font-size: clamp(15.5px, 2.4vw, 18.5px);
+      line-height: 1.75;
       font-weight: 500;
       color: #ffffff;
       text-shadow: var(--text-shadow);
+    }
+    .hero-bio p + p {
+      margin-top: 12px;
     }
     body.light .hero-bio {
       background: rgba(112, 72, 224, 0.06);
@@ -289,29 +292,43 @@
       border: 1px solid var(--border);
       border-radius: 24px;
       padding: 26px 24px;
-      font-size: clamp(15px, 2.3vw, 17.5px);
-      line-height: 1.78;
-      color: #f6f1ff;
+      font-size: clamp(15.5px, 2.3vw, 18px);
+      line-height: 1.8;
+      color: #ffffff;
       text-align: left;
       box-shadow: 0 18px 46px rgba(0, 0, 0, 0.45);
     }
     .glass-box p + p {
       margin-top: 14px;
     }
-    .orbit-card {font-size: 18px;
+    .orbit-card {
+      margin: 18px auto 0;
+      max-width: 680px;
+      background: var(--glass);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent-3);
+      border-radius: 20px;
+      padding: 20px 22px;
+      text-align: left;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.4);
+    }
+    .orbit-card h3 {
+      font-size: 18px;
       color: #ffffff;
       margin-bottom: 6px;
     }
     .orbit-card p {
-      font-size: 14.5px;
+      font-size: 15px;
       color: var(--muted);
-      line-height: 1.6;
+      line-height: 1.65;
     }
     .timeline {
       max-width: 680px;
       margin: 0 auto;
       display: grid;
-      gap: 12px;
+      gap: 14px;
       text-align: left;
     }
     .t-item {
@@ -321,18 +338,18 @@
       border: 1px solid var(--border);
       border-left: 4px solid var(--accent);
       border-radius: 18px;
-      padding: 16px 20px;
+      padding: 20px 22px;
       box-shadow: 0 12px 30px rgba(0, 0, 0, 0.38);
     }
     .t-item h3 {
-      font-size: 17px;
+      font-size: 18px;
       color: #ffffff;
-      margin-bottom: 4px;
+      margin-bottom: 6px;
     }
     .t-item p {
-      font-size: 14.5px;
+      font-size: 15px;
       color: var(--muted);
-      line-height: 1.55;
+      line-height: 1.6;
     }
     .cards-grid {
       display: grid;
@@ -356,7 +373,7 @@
       border-color: var(--accent-3);
     }
     .card h3 {
-      font-size: 19px;
+      font-size: 18px;
       font-weight: 700;
       color: #ffffff;
       margin-bottom: 6px;
@@ -364,7 +381,7 @@
     .card p {
       font-size: 14.5px;
       color: var(--muted);
-      line-height: 1.55;
+      line-height: 1.6;
     }
     .contact-link {
       display: inline-block;
@@ -404,8 +421,7 @@
       padding: 7px;
       border-radius: 999px;
       box-shadow: 0 14px 38px rgba(0, 0, 0, 0.5);
-    }
-    .dock button, .dock a {
+    }.dock button, .dock a {
       text-decoration: none;
       border: 0;
       border-radius: 999px;
@@ -453,7 +469,7 @@
       { id: "home", nav: "Home", shape: "earth", light: false },
       { id: "about", nav: "About", shape: "galaxy", light: false },
       { id: "skills", nav: "Skills", shape: "helix", light: false },
-      { id: "journey", nav: "Journey", shape: "blackhole", light: false },
+      { id: "project", nav: "Project", shape: "blackhole", light: false },
       { id: "contact", nav: "Contact", shape: "scatter", light: true }
     ];
 
@@ -477,54 +493,59 @@
       if (sec.id === "home") {
         stage.innerHTML = `
           <div class="hero-panel">
-            <div class="eyebrow">Welcome to My Space</div>
-            <h1 class="hero-title">I'm <span class="hero-script">Sadia Asif</span></h1>
-            <p class="hero-bio">First-semester BS IT student at The Islamia University of Bahawalpur, Pakistan. Building my foundation in graphic designing, digital marketing, video editing, and everyday communication.</p>
-            <button class="cta-btn" id="discoverBtn" type="button">Explore My Journey &#10022;</button>
+            <div class="eyebrow">WELCOME TO MY SPACE &#10024;</div>
+            <h1 class="hero-title">Hi, I'm <span class="hero-script">Sadia Asif!</span></h1>
+            <div class="hero-bio">
+              <p>I'm a First-Semester BSIT student, exploring the world of technology, creativity, and innovation.</p>
+              <p>I love learning new things and developing my skills. I'm currently learning Graphic Designing, have basic knowledge of Digital Marketing, and I'm also beginning my journey in Python programming.</p>
+            </div>
+            <button class="cta-btn" id="discoverBtn" type="button">Explore My Skills &amp; Goal &#10022;</button>
           </div>
         `;
         document.getElementById("discoverBtn").onclick = () => goTo(1);
       } else if (sec.id === "about") {
         stage.innerHTML = `
-          <h2 class="section-title">About Sadia</h2>
+          <h2 class="section-title">About Me</h2>
           <div class="glass-box">
-            <p>I am Sadia Asif, currently pursuing a BS in Information Technology at The Islamia University of Bahawalpur, based in Pakistan.</p>
-            <p>Instead of rushing into labels, I prefer focusing on what genuinely draws my curiosity: clean visual aesthetics, thoughtful messaging, and practical digital habits.</p>
-            <p>Every week is a step toward sharper taste, steadier confidence, and honest work.</p>
+            <p>Hi, I'm Sadia Asif! I'm a First-Semester BSIT student, exploring the world of technology, creativity, and innovation.</p>
+            <p>I love learning new things and developing my skills. I'm currently learning Graphic Designing, have basic knowledge of Digital Marketing, and I'm also beginning my journey in Python programming.</p>
           </div>
           <div class="orbit-card">
-            <h3>Academic Snapshot</h3>
-            <p><strong>BS Information Technology</strong><br />The Islamia University of Bahawalpur &middot; Pakistan</p>
+            <h3>MY GOAL</h3>
+            <p>To explore new technologies, improve my skills, gain experience, and become a skilled IT professional.</p>
           </div>
         `;
       } else if (sec.id === "skills") {
         stage.innerHTML = `
-          <h2 class="section-title">What I'm Building</h2>
+          <h2 class="section-title">MY SKILLS</h2>
           <div class="cards-grid">
-            <div class="card"><h3>Graphic Designing</h3><p>Practicing color harmony, spacing, and social visuals</p></div>
-            <div class="card"><h3>Digital Marketing</h3><p>Grasping audience basics, hooks, and campaign flow</p></div>
-            <div class="card"><h3>Video Editing</h3><p>Experimenting with transitions, captions, and rhythm</p></div>
-            <div class="card"><h3>Communication</h3><p>Writing and speaking clearly in group settings</p></div>
-            <div class="card"><h3>Content Creation</h3><p>Turning simple study notes into shareable posts</p></div>
-            <div class="card"><h3>Digital Tools</h3><p>Organizing files, drafts, and daily workflows</p></div>
+            <div class="card"><h3>Graphic Designing</h3><p>Learning</p></div>
+            <div class="card"><h3>Digital Marketing</h3><p>Basic Knowledge</p></div>
+            <div class="card"><h3>Communication Skills</h3><p>Active growth</p></div>
+            <div class="card"><h3>Video Editing</h3><p>Creative practice</p></div>
+            <div class="card"><h3>Python Programming</h3><p>Beginner</p></div>
+            <div class="card"><h3>Creative Thinking</h3><p>Idea exploration</p></div>
           </div>
         `;
-      } else if (sec.id === "journey") {
+      } else if (sec.id === "project") {
         stage.innerHTML = `
-          <h2 class="section-title">My Learning Journey</h2>
+          <h2 class="section-title">MY PROJECT</h2>
           <div class="timeline">
-            <div class="t-item"><h3>First Portfolio Draft</h3><p>Started this page as a living notebook rather than a finished resume.</p></div>
-            <div class="t-item"><h3>Visual &amp; Layout Studies</h3><p>Observing posters, banners, and typography to train my eye.</p></div>
-            <div class="t-item"><h3>Marketing Fundamentals</h3><p>Reading how brands earn attention without sounding noisy.</p></div>
-            <div class="t-item"><h3>Short-Form Edit Drills</h3><p>Testing pacing and audio balance on personal clips.</p></div>
-            <div class="t-item"><h3>Next Milestone</h3><p>Publish real sample boards and reels here as soon as they are ready.</p></div>
+            <div class="t-item">
+              <h3>Personal Portfolio Website</h3>
+              <p>My personal portfolio showcasing my current learning path and skills.</p>
+            </div>
+          </div>
+          <div class="orbit-card">
+            <h3>MY GOAL</h3>
+            <p>To explore new technologies, improve my skills, gain experience, and become a skilled IT professional.</p>
           </div>
         `;
       } else {
         stage.innerHTML = `
-          <h2 class="section-title">Say Hello</h2>
+          <h2 class="section-title">MY GOAL</h2>
           <div class="glass-box">
-            <p>Open to study circles, feedback on beginner edits, and friendly conversations around IT and media.</p>
+            <p>To explore new technologies, improve my skills, gain experience, and become a skilled IT professional.</p>
             <div><a class="contact-link" href="https://github.com/sadia2029" target="_blank" rel="noopener">github.com/sadia2029</a></div>
           </div>
         `;
@@ -552,9 +573,7 @@
       b2.textContent = `${i + 1}. ${s.nav}`;
       b2.onclick = () => { goTo(i); drawer.classList.remove("open"); };
       drawer.appendChild(b2);
-    });
-
-    menuBtn.onclick = () => drawer.classList.toggle("open");
+    });menuBtn.onclick = () => drawer.classList.toggle("open");
 
     const COUNT = 16000;
     const canvas = document.getElementById("scene");
@@ -631,7 +650,8 @@
 
     const mat = new THREE.PointsMaterial({
       color: 0xc6a8ff,
-      size: 0.032,transparent: true,
+      size: 0.032,
+      transparent: true,
       opacity: 0.72
     });
     const points = new THREE.Points(geo, mat);
