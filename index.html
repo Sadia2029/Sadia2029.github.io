@@ -3,673 +3,743 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sadia Asif — Portfolio</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <title>Sadia Asif | Welcome to My Space</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #050614;
-      --fg: #f6f7ff;
-      --muted: rgba(226, 231, 255, 0.78);
-      --glass: rgba(19, 12, 38, 0.96);
-      --border: rgba(206, 214, 255, 0.18);
-      --accent: #8b9dff;
+      --bg-deep: #070415;
+      --bg-indigo: #130b33;
+      --accent-purple: #9d7bff;
+      --accent-blue: #58a6ff;
+      --text-main: #f5f3ff;
+      --text-muted: #c4b5fd;
+      --glass-bg: rgba(15, 10, 40, 0.58);
+      --glass-border: rgba(167, 139, 250, 0.25);
     }
-    body.light {
-      --bg: #f3f4f8;
-      --fg: #111322;
-      --muted: rgba(17, 19, 34, 0.68);
-      --glass: rgba(255, 255, 255, 0.96);
-      --border: rgba(17, 19, 34, 0.14);
-      --accent: #4c56d9;
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html, body {
-      width: 100%;
-      height: 100%;
-      overflow: hidden;
-      background: var(--bg);
-      color: var(--fg);
-      font-family: "Inter", system-ui, sans-serif;
-      transition: background 0.75s ease, color 0.75s ease;
+
+    html {
+      scroll-behavior: smooth;
     }
-    #scene {
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: radial-gradient(circle at 50% 20%, var(--bg-indigo), var(--bg-deep) 70%);
+      color: var(--text-main);
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* Fullscreen Particle Canvas */
+    #space-canvas {
       position: fixed;
       inset: 0;
-      width: 100%;
-      height: 100%;
-      z-index: 1;
+      width: 100vw;
+      height: 100vh;
+      z-index: 0;
       pointer-events: none;
     }
-    /* Preloader matching video */
-    .preloader {
+
+    /* Loading Screen (Video Style) */
+    #loader {
       position: fixed;
       inset: 0;
-      z-index: 60;
-      background: #050614;
-      display: grid;
-      place-items: center;
-      transition: opacity 0.6s ease, visibility 0.6s ease;
+      background: #030208;
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.8s ease, visibility 0.8s ease;
     }
-    .preloader.done { opacity: 0; visibility: hidden; pointer-events: none; }
-    .dot-pulse {
-      width: 12px;
-      height: 12px;
-      border-radius: 50%;
+
+    #loader.hidden {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .loader-dot {
+      width: 14px;
+      height: 14px;
       background: #ffffff;
-      box-shadow: 0 0 48px 18px rgba(105, 125, 255, 0.72);
+      border-radius: 50%;
+      box-shadow: 0 0 30px 10px rgba(157, 123, 255, 0.55), 0 0 80px 25px rgba(88, 166, 255, 0.25);
+      animation: pulse 1.2s ease-in-out infinite;
     }
-    .counter {
+
+    .loader-count {
       position: fixed;
-      right: 20px;
-      bottom: 14px;
-      font-size: clamp(48px, 12vw, 90px);
-      font-weight: 800;
-      color: #ffffff;
-      letter-spacing: -0.04em;
+      right: 28px;
+      bottom: 20px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: -2px;
     }
-    /* Top bar matching video */
-    .topbar {
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.45); }
+    }
+
+    /* Top Header */
+    header {
       position: fixed;
-      top: 14px;
-      left: 14px;
-      right: 14px;
-      z-index: 25;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      pointer-events: none;
+      padding: 18px 24px;
     }
-    .logo-box {
-      pointer-events: auto;
-      width: 42px;
-      height: 42px;
-      border-radius: 12px;
-      background: var(--glass);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border: 1px solid var(--border);
-      display: grid;
-      place-items: center;
-      font-weight: 900;
-      font-size: 16px;
-      position: relative;
-    }
-    .logo-box::after {
-      content: "";
-      position: absolute;
-      top: 5px;
-      right: 5px;
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: #9fb0ff;
-    }
-    .top-controls {
-      pointer-events: auto;
+
+    .logo {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 1.35rem;
+      letter-spacing: -0.5px;
+      color: #fff;
+      text-decoration: none;
       display: flex;
       align-items: center;
-      gap: 12px;
-    }
-    .eq-btn {
-      background: transparent;
-      border: 0;
-      color: var(--fg);
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      padding: 6px 8px;
-    }
-    .bars { display: inline-flex; align-items: flex-end; gap: 2px; height: 14px; }
-    .bars i {
-      width: 2.5px;
-      height: 100%;
-      background: currentColor;
-      border-radius: 2px;
-      animation: barWave 0.9s ease-in-out infinite;
-    }
-    .bars i:nth-child(2) { height: 55%; animation-delay: 0.2s; }
-    .bars i:nth-child(3) { height: 85%; animation-delay: 0.4s; }
-    .bars.paused i { animation-play-state: paused; height: 4px; }
-    @keyframes barWave {
-      0%, 100% { transform: scaleY(0.45); }
-      50% { transform: scaleY(1); }
-    }
-    .menu-btn {
-      height: 44px;
-      padding: 0 8px 0 18px;
-      border-radius: 999px;
-      background: var(--glass);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border: 1px solid var(--border);
-      color: var(--fg);
-      font-size: 14px;
-      font-weight: 600;
-      display: inline-flex;
-      align-items: center;
-      gap: 14px;
-      cursor: pointer;
-    }
-    .menu-ring {
-      width: 30px;
-      height: 30px;
-      border-radius: 50%;
-      border: 3px solid #d4dcff;
-      border-top-color: transparent;
-      transform: rotate(-35deg);
-    }
-    .drawer {
-      position: fixed;
-      top: 68px;
-      right: 14px;
-      z-index: 35;
-      width: min(250px, 86vw);
-      background: var(--glass);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 8px;
-      display: none;
-      flex-direction: column;
       gap: 4px;
     }
-    .drawer.open { display: flex; }
-    .drawer button {
-      background: transparent;
-      border: 0;
-      color: var(--fg);
-      text-align: left;
-      padding: 11px 14px;
-      border-radius: 12px;
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
+
+    .logo span {
+      width: 7px;
+      height: 7px;
+      background: var(--accent-purple);
+      border-radius: 50%;
+      display: inline-block;
+      margin-bottom: 10px;
+      box-shadow: 0 0 10px var(--accent-purple);
     }
-    .drawer button.active,
-    .drawer button:hover { background: rgba(159, 176, 255, 0.2); }
-    /* HUD */
-    .hud {
+
+    .menu-btn {
+      background: #ffffff;
+      color: #0b0720;
+      border: none;
+      border-radius: 999px;
+      padding: 10px 20px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      transition: transform 0.2s ease;
+    }
+
+    .menu-btn:hover {
+      transform: scale(1.04);
+    }
+
+    .menu-ring {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 2.5px solid #ff5722;
+      border-top-color: transparent;
+      display: inline-block;
+      animation: spin 3s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Overlay Menu */
+    .nav-overlay {
       position: fixed;
       inset: 0;
-      z-index: 10;
+      background: rgba(7, 4, 21, 0.94);
+      backdrop-filter: blur(18px);
+      z-index: 200;
       display: flex;
       flex-direction: column;
-      justify-content: flex-end;
       align-items: center;
-      text-align: center;
-      padding: 76px 18px 136px;
+      justify-content: center;
+      gap: 24px;
+      opacity: 0;
       pointer-events: none;
+      transition: opacity 0.35s ease;
     }
-    .hud.center { justify-content: center; overflow-y: auto; }
-    .overlay-block {
-      width: min(680px, 94vw);
-      pointer-events: auto;
-      animation: fadeSlide 0.5s ease;
+
+    .nav-overlay.open {
+      opacity: 1;
+      pointer-events: all;
     }
-    @keyframes fadeSlide {
-      from { opacity: 0; transform: translateY(12px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    .scroll-cue {
-      font-size: 13px;
-      color: var(--muted);
-      display: inline-flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 8px;
-    }
-    .scroll-cue::after {
-      content: "";
-      width: 1px;
-      height: 36px;
-      background: currentColor;
-      opacity: 0.65;
-    }
-    .stage-kicker {
-      font-size: 14px;
-      color: var(--muted);
-      margin-bottom: 8px;
-      font-weight: 600;
-    }
-    .stage-title {
-      font-size: clamp(24px, 5vw, 40px);
+
+    .nav-overlay a {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(1.8rem, 4vw, 3rem);
       font-weight: 700;
-      line-height: 1.2;
-      text-shadow: 0 4px 24px rgba(0, 0, 0, 0.85);
+      color: #fff;
+      text-decoration: none;
+      transition: color 0.2s ease, transform 0.2s ease;
     }
-    .stage-sub {
-      margin-top: 8px;
-      font-size: 13px;
-      color: var(--muted);
+
+    .nav-overlay a:hover {
+      color: var(--accent-purple);
+      transform: scale(1.05);
     }
-    .glass-panel {
-      margin-top: 14px;
-      background: var(--glass);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 18px 20px;
-      text-align: left;
-      font-size: 14.5px;
-      line-height: 1.7;
-      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.45);
+
+    .close-menu {
+      position: absolute;
+      top: 22px;
+      right: 26px;
+      background: transparent;
+      border: 1px solid var(--glass-border);
+      color: #fff;
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      cursor: pointer;
     }
-    .glass-panel p + p { margin-top: 8px; }
-    .skills-mini {
-      margin-top: 14px;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-      gap: 10px;
-      text-align: left;
+
+    /* Main Content Sections */
+    main {
+      position: relative;
+      z-index: 10;
     }
-    .skills-mini div {
-      background: var(--glass);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 13px 15px;
-    }
-    .skills-mini strong { display: block; font-size: 14.5px; }
-    .skills-mini span { font-size: 12.5px; color: var(--muted); }
-    /* Meta row above dock */
-    .meta-row {
-      position: fixed;
-      left: 16px;
-      right: 16px;
-      bottom: 88px;
-      z-index: 15;
+
+    section {
+      min-height: 100vh;
+      padding: 110px 24px 120px;
       display: flex;
-      justify-content: space-between;
-      font-size: 13px;
-      color: var(--muted);
-      pointer-events: none;
-    }
-    .meta-row.hidden { display: none; }
-    /* Progress bar + Dock matching video */
-    .dock-wrap {
-      position: fixed;
-      left: 14px;
-      right: 14px;
-      bottom: 14px;
-      z-index: 25;
-      max-width: 760px;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      max-width: 920px;
       margin: 0 auto;
     }
-    .progress-track {
-      height: 2px;
-      background: rgba(255, 255, 255, 0.16);
-      margin-bottom: 8px;
+
+    .top-badge {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      background: rgba(157, 123, 255, 0.14);
+      border: 1px solid var(--glass-border);
+      padding: 8px 18px;
       border-radius: 999px;
-      overflow: hidden;
+      margin-bottom: 22px;
+      backdrop-filter: blur(8px);
+    }h1.hero-name {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(3rem, 10vw, 6.2rem);
+      font-weight: 700;
+      line-height: 0.95;
+      letter-spacing: -2px;
+      background: linear-gradient(180deg, #ffffff 0%, #c4b5fd 55%, #7c3aed 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 0 40px rgba(157, 123, 255, 0.35);
+      margin-bottom: 18px;
     }
-    .progress-fill {
-      height: 100%;
-      width: 20%;
-      background: #e11d48;
-      transition: width 0.45s ease;
+
+    .hero-sub {
+      font-size: clamp(1.05rem, 2.2vw, 1.3rem);
+      font-weight: 600;
+      color: #ede9fe;
+      margin-bottom: 20px;
     }
-    .dock {
+
+    .glass-card {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-radius: 24px;
+      padding: 28px 26px;
+      max-width: 720px;
+      width: 100%;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+    }
+
+    .intro-text {
+      font-size: clamp(1rem, 1.9vw, 1.12rem);
+      line-height: 1.75;
+      color: #f3f0ff;
+    }
+
+    .intro-text p + p {
+      margin-top: 14px;
+    }
+
+    .scroll-hint {
+      margin-top: 34px;
+      font-size: 0.85rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--text-muted);
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      background: var(--glass);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 8px 10px 8px 18px;
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
-    }
-    .next-btn {
-      background: transparent;
-      border: 0;
-      color: var(--fg);
-      font-size: 14px;
-      font-weight: 500;
-      cursor: pointer;
-      display: inline-flex;
+      flex-direction: column;
       align-items: center;
       gap: 8px;
     }
-    .email-btn {
-      text-decoration: none;
-      background: #ffffff;
-      color: #0b0d1b;
-      font-weight: 700;
-      font-size: 14px;
-      padding: 12px 24px;
-      border-radius: 16px;
-      white-space: nowrap;
+
+    .scroll-line {
+      width: 1px;
+      height: 36px;
+      background: linear-gradient(to bottom, #c4b5fd, transparent);
     }
-    body.light .email-btn {
-      background: #111322;
+
+    /* Section Headings */
+    .section-kicker {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--accent-purple);
+      margin-bottom: 10px;
+    }
+
+    h2.section-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 700;
       color: #ffffff;
+      margin-bottom: 24px;
+      line-height: 1.15;
+    }
+
+    /* Skills Grid */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      width: 100%;
+      text-align: left;
+    }
+
+    .skill-item {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(196, 181, 253, 0.22);
+      border-radius: 16px;
+      padding: 18px 20px;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .skill-item:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent-purple);
+    }
+
+    .skill-name {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: #fff;
+    }
+
+    .skill-level {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* Project Card */
+    .project-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 10px;
+    }
+
+    .goal-quote {
+      font-size: clamp(1.15rem, 2.6vw, 1.5rem);
+      line-height: 1.65;
+      color: #f5f3ff;
+      font-weight: 500;
+    }
+
+    /* Bottom Floating Bar (Video Style) */
+    .bottom-bar {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 32px);
+      max-width: 520px;
+      z-index: 100;
+      background: rgba(12, 8, 30, 0.78);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(167, 139, 250, 0.22);
+      border-radius: 999px;
+      padding: 7px 8px 7px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.5);
+    }
+
+    .next-link {
+      color: #e9d5ff;
+      text-decoration: none;
+      font-size: 0.88rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 500;
+    }
+
+    .next-link strong {
+      color: #fff;
+      font-family: 'Space Grotesk', sans-serif;
+    }
+
+    .email-pill {
+      background: #ffffff;
+      color: #0b0720;
+      text-decoration: none;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 9px 20px;
+      border-radius: 999px;
+      transition: transform 0.2s ease;
+    }
+
+    .email-pill:hover {
+      transform: scale(1.05);
+    }
+
+    @media (max-width: 600px) {
+      .glass-card {
+        padding: 22px 18px;
+      }
+      section {
+        padding: 96px 18px 110px;
+      }
     }
   </style>
 </head>
 <body>
-  <div class="preloader" id="preloader">
-    <div class="dot-pulse"></div>
-    <div class="counter" id="counter">0</div>
+
+  <!-- Loading Screen -->
+  <div id="loader">
+    <div class="loader-dot"></div>
+    <div class="loader-count" id="loader-count">0</div>
   </div>
 
-  <canvas id="scene"></canvas>
+  <!-- Rotating Earth, Galaxy & Particles Canvas -->
+  <canvas id="space-canvas"></canvas>
 
-  <header class="topbar">
-    <div class="logo-box">SA</div>
-    <div class="top-controls">
-      <button class="eq-btn" id="pauseBtn" type="button">
-        <span class="bars" id="bars"><i></i><i></i><i></i></span>
-        <span id="pauseLabel">||</span>
-      </button>
-      <button class="menu-btn" id="menuBtn" type="button">
-        <span>Menu</span>
-        <span class="menu-ring"></span>
-      </button>
-    </div>
+  <!-- Header -->
+  <header>
+    <a href="#home" class="logo">SA<span></span></a>
+    <button class="menu-btn" id="open-menu">
+      Menu <span class="menu-ring"></span>
+    </button>
   </header>
 
-  <nav class="drawer" id="drawer"></nav>
+  <!-- Fullscreen Menu -->
+  <div class="nav-overlay" id="nav-overlay">
+    <button class="close-menu" id="close-menu">Close ✕</button>
+    <a href="#home" class="nav-item">Welcome</a>
+    <a href="#skills" class="nav-item">My Skills</a>
+    <a href="#project" class="nav-item">My Project</a>
+    <a href="#goal" class="nav-item">My Goal</a>
+  </div>
 
-  <main class="hud" id="hud">
-    <section class="overlay-block" id="overlay"></section>
+  <main>
+    <!-- 1. HERO / INTRO -->
+    <section id="home">
+      <div class="top-badge">WELCOME TO MY SPACE ✨</div>
+      <h1 class="hero-name">SADIA ASIF</h1>
+      <p class="hero-sub">First-Semester BSIT Student • Explorer of Tech &amp; Creativity</p>
+
+      <div class="glass-card">
+        <div class="intro-text">
+          <p><strong>Hi, I'm Sadia Asif!</strong></p>
+          <p>I'm a First-Semester BSIT student, exploring the world of technology, creativity, and innovation.</p>
+          <p>I love learning new things and developing my skills. I'm currently learning Graphic Designing, have basic knowledge of Digital Marketing, and I'm also beginning my journey in Python programming.</p>
+        </div>
+      </div>
+
+      <div class="scroll-hint">
+        <span>Scroll to explore</span>
+        <div class="scroll-line"></div>
+      </div>
+    </section>
+
+    <!-- 2. SKILLS (Rotating Earth & Galaxy Ring behind) -->
+    <section id="skills">
+      <div class="section-kicker">What I'm Building</div>
+      <h2 class="section-title">MY SKILLS</h2>
+
+      <div class="glass-card">
+        <div class="skills-grid">
+          <div class="skill-item">
+            <div class="skill-name">Graphic Designing</div>
+            <div class="skill-level">Learning</div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-name">Digital Marketing</div>
+            <div class="skill-level">Basic Knowledge</div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-name">Communication Skills</div>
+            <div class="skill-level">Core Strength</div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-name">Video Editing</div>
+            <div class="skill-level">Creative Skill</div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-name">Python Programming</div>
+            <div class="skill-level">Beginner</div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-name">Creative Thinking</div>
+            <div class="skill-level">Core Strength</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. PROJECT -->
+    <section id="project">
+      <div class="section-kicker">Featured Work</div>
+      <h2 class="section-title">MY PROJECT</h2>
+
+      <div class="glass-card">
+        <div class="project-title">Personal Portfolio Website</div>
+        <p class="intro-text">
+          A cosmic, particle-powered personal space built to introduce myself, showcase my growing skills, and document my journey as a BSIT student.
+        </p>
+      </div>
+    </section>
+
+    <!-- 4. GOAL (Spiral Galaxy Vortex behind) -->
+    <section id="goal">
+      <div class="section-kicker">Looking Ahead</div>
+      <h2 class="section-title">MY GOAL</h2>
+
+      <div class="glass-card">
+        <p class="goal-quote">
+          “To explore new technologies, improve my skills, gain experience, and become a skilled IT professional.”
+        </p>
+      </div>
+    </section>
   </main>
 
-  <div class="meta-row" id="metaRow">
-    <span>First-Semester BSIT Student</span>
-    <span>Islamia University, Pakistan</span>
+  <!-- Bottom Navigation Bar -->
+  <div class="bottom-bar">
+    <a href="#skills" class="next-link" id="next-btn">
+      <span>Next</span> <strong id="next-label">My Skills ↓</strong>
+    </a>
+    <!-- Apna email yahan change kar sakti hain -->
+    <a href="mailto:youremail@example.com" class="email-pill">Email</a>
   </div>
 
-  <div class="dock-wrap">
-    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
-    <div class="dock">
-      <button class="next-btn" id="nextBtn" type="button">
-        Next <strong id="nextLabel">About</strong> &darr;
-      </button>
-      <a class="email-btn" href="mailto:sadia.asif.portfolio@example.com">Email</a>
-    </div>
-  </div>
-
-  <script type="module">
-    import * as THREE from "https://esm.sh/three@0.169.0";
-
-    const STAGES = [
-      { id: "hero", label: "About", shape: "name", light: false, earth: false, center: false },
-      { id: "about", label: "Skills", shape: "ring", light: false, earth: false, center: true },
-      { id: "skills", label: "Project", shape: "earthRing", light: false, earth: true, center: true },
-      { id: "project", label: "My Goal", shape: "blackhole", light: false, earth: false, center: true },
-      { id: "goal", label: "Intro", shape: "field", light: true, earth: false, center: true }
-    ];
-
-    const COUNT = 32000;
-    const canvas = document.getElementById("scene");
-    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-    renderer.setSize(window.innerWidth, window.innerHeight);
-
-    const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(50, window.innerWidth / window.innerHeight, 0.1, 100);
-    camera.position.z = 5.4;
-
-    function buildNameShape() {
-      const c = document.createElement("canvas");
-      c.width = 760;
-      c.height = 560;
-      const ctx = c.getContext("2d");
-      ctx.fillStyle = "#000";
-      ctx.fillRect(0, 0, c.width, c.height);
-      ctx.fillStyle = "#fff";
-      ctx.textAlign = "center";
-      ctx.textBaseline = "middle";
-      ctx.font = "900 225px 'Inter', Arial, sans-serif";
-      ctx.fillText("SADIA", c.width / 2, 165);
-      ctx.fillText("ASIF", c.width / 2, 395);
-
-      const data = ctx.getImageData(0, 0, c.width, c.height).data;
-      const pts = [];
-      for (let y = 0; y < c.height; y += 2) {
-        for (let x = 0; x < c.width; x += 2) {
-          if (data[(y * c.width + x) * 4] > 130) {
-            pts.push([
-              (x / c.width - 0.5) * 4.5,
-              -(y / c.height - 0.5) * 3.8 + 0.15,
-              (Math.random() - 0.5) * 0.22
-            ]);
-          }
-        }
-      }
-
-      const arr = new Float32Array(COUNT * 3);
-      for (let i = 0; i < COUNT; i++) {
-        const i3 = i * 3;
-        if (i < pts.length * 2.4) {
-          const p = pts[i % pts.length];
-          arr[i3] = p[0] + (Math.random() - 0.5) * 0.04;
-          arr[i3 + 1] = p[1] + (Math.random() - 0.5) * 0.04;
-          arr[i3 + 2] = p[2];
-        } else {
-          arr[i3] = (Math.random() - 0.5) * 11;
-          arr[i3 + 1] = (Math.random() - 0.5) * 8;
-          arr[i3 + 2] = (Math.random() - 0.5) * 7 - 2.5;
-        }
-      }
-      return arr;
-    }
-
-    function buildShape(type) {
-      if (type === "name") return buildNameShape();
-      const arr = new Float32Array(COUNT * 3);
-      for (let i = 0; i < COUNT; i++) {
-        const i3 = i * 3;
-        const u = Math.random();
-        const v = Math.random();
-        let x = 0, y = 0, z = 0;
-        if (type === "ring") {
-          const a = u * Math.PI * 2;
-          const r = 1.15 + (Math.random() - 0.5) * 0.18;
-          x = Math.cos(a) * r;
-          y = Math.sin(a) * r;
-          z = (Math.random() - 0.5) * 2.4;
-        } else if (type === "earthRing") {
-          const a = u * Math.PI * 2;
-          const r = 1.65 + Math.pow(v, 1.3) * 2.4;
-          x = Math.cos(a) * r;
-          y = Math.sin(a) * r * 0.34;
-          z = (Math.random() - 0.5) * 1.4;
-        } else if (type === "blackhole") {
-          const a = u * Math.PI * 2;
-          const r = 0.92 + Math.pow(v, 1.6) * 3.1;
-          x = Math.cos(a) * r;
-          y = Math.sin(a) * r * 0.45;
-          z = (Math.random() - 0.5) * 0.6;
-        } else {
-          x = (Math.random() - 0.5) * 12;
-          y = (Math.random() - 0.5) * 8;
-          z = (Math.random() - 0.5) * 7;
-        }
-        arr[i3] = x; arr[i3 + 1] = y; arr[i3 + 2] = z;
-      }
-      return arr;
-    }
-
-    const shapes = Object.fromEntries(
-      ["name", "ring", "earthRing", "blackhole", "field"].map(k => [k, buildShape(k)])
-    );
-
-    const currentPos = new Float32Array(shapes.name);
-    const targetPos = new Float32Array(shapes.name);
-    const geo = new THREE.BufferGeometry();
-    geo.setAttribute("position", new THREE.BufferAttribute(currentPos, 3));
-
-    const mat = new THREE.PointsMaterial({
-      color: 0x9aa8ff,
-      size: 0.032,
-      transparent: true,
-      opacity: 0.92
-    });
-    const points = new THREE.Points(geo, mat);
-    scene.add(points);
-
-    const earthTex = new THREE.TextureLoader().load("https://threejs.org/examples/textures/planets/earth_atmos_2048.jpg");
-    const earth = new THREE.Mesh(
-      new THREE.SphereGeometry(1.12, 56, 56),
-      new THREE.MeshBasicMaterial({ map: earthTex, transparent: true, opacity: 0.9 })
-    );
-    earth.visible = false;
-    scene.add(earth);
-
-    // Preloader counter
-    const preloader = document.getElementById("preloader");
-    const counter = document.getElementById("counter");
-    let n = 0;
-    const iv = setInterval(() => {
-      n += Math.ceil(Math.random() * 21);
-      if (n >= 100) {
-        n = 100;
-        clearInterval(iv);
-        setTimeout(() => preloader.classList.add("done"), 250);
-      }
-      counter.textContent = n;
-    }, 80);
-
-    // UI state
-    let idx = 0;
-    let paused = false;
-    const hud = document.getElementById("hud");
-    const overlay = document.getElementById("overlay");
-    const drawer = document.getElementById("drawer");
-    const metaRow = document.getElementById("metaRow");
-    const nextLabel = document.getElementById("nextLabel");
-    const progressFill = document.getElementById("progressFill");
-
-    function render(i) {
-      idx = (i + STAGES.length) % STAGES.length;
-      const st = STAGES[idx];
-
-      document.body.classList.toggle("light", st.light);
-      hud.classList.toggle("center", st.center);
-      metaRow.classList.toggle("hidden", st.id !== "hero");
-      earth.visible = st.earth;
-      mat.color.setHex(st.light ? 0x4c56d9 : 0x9aa8ff);
-      targetPos.set(shapes[st.shape]);
-      progressFill.style.width = `${((idx + 1) / STAGES.length) * 100}%`;
-
-      overlay.style.animation = "none";
-      void overlay.offsetWidth;
-      overlay.style.animation = "fadeSlide 0.5s ease";
-
-      if (st.id === "hero") {
-        overlay.innerHTML = `<div class="scroll-cue">Scroll</div>`;
-      } else if (st.id === "about") {
-        overlay.innerHTML = `
-          <div class="stage-kicker">WELCOME TO MY SPACE &#10024;</div>
-          <h1 class="stage-title">Hi, I'm Sadia Asif!</h1>
-          <div class="glass-panel">
-            <p>I'm a First-Semester BSIT student, exploring the world of technology, creativity, and innovation.</p>
-            <p>I love learning new things and developing my skills. I'm currently learning Graphic Designing, have basic knowledge of Digital Marketing, and I'm also beginning my journey in Python programming.</p>
-          </div>
-          <div class="stage-sub">Tap anywhere or press Next</div>
-        `;
-      } else if (st.id === "skills") {
-        overlay.innerHTML = `
-          <div class="stage-kicker">MY SKILLS</div>
-          <h2 class="stage-title">Growing every day</h2>
-          <div class="skills-mini">
-            <div><strong>Graphic Designing</strong><span>Learning</span></div>
-            <div><strong>Digital Marketing</strong><span>Basic Knowledge</span></div>
-            <div><strong>Communication Skills</strong><span>Active growth</span></div>
-            <div><strong>Video Editing</strong><span>Creative practice</span></div>
-            <div><strong>Python Programming</strong><span>Beginner</span></div>
-            <div><strong>Creative Thinking</strong><span>Idea exploration</span></div>
-          </div>
-        `;
-      } else if (st.id === "project") {
-        overlay.innerHTML = `
-          <div class="stage-kicker">MY PROJECT</div>
-          <h2 class="stage-title">Personal Portfolio Website</h2>
-          <div class="glass-panel">
-            <p>My first interactive portfolio showcasing my current learning path, skills, and academic journey.</p>
-          </div>
-        `;
+  <script>
+    // Loader Counter
+    let count = 0;
+    const loader = document.getElementById('loader');
+    const loaderCount = document.getElementById('loader-count');
+    const loadInterval = setInterval(() => {
+      count += Math.floor(Math.random() * 14) + 6;
+      if (count >= 100) {
+        count = 100;
+        loaderCount.textContent = count;
+        clearInterval(loadInterval);
+        setTimeout(() => loader.classList.add('hidden'), 280);
       } else {
-        overlay.innerHTML = `
-          <div class="stage-kicker">MY GOAL</div>
-          <h2 class="stage-title">To explore new technologies, improve my skills, gain experience, and become a skilled IT professional.</h2>
-        `;
+        loaderCount.textContent = count;
       }
+    }, 55);
 
-      [...drawer.children].forEach((b, k) => b.classList.toggle("active", k === idx));
-      nextLabel.textContent = STAGES[(idx + 1) % STAGES.length].label;
-    }
-
-    STAGES.forEach((s, k) => {
-      const b = document.createElement("button");
-      b.type = "button";
-      b.textContent = `${k + 1}. ${s.id === "hero" ? "Intro" : s.label}`;
-      b.onclick = () => { render(k); drawer.classList.remove("open"); };
-      drawer.appendChild(b);
+    // Menu Toggle
+    const overlay = document.getElementById('nav-overlay');
+    document.getElementById('open-menu').onclick = () => overlay.classList.add('open');
+    document.getElementById('close-menu').onclick = () => overlay.classList.remove('open');
+    document.querySelectorAll('.nav-item').forEach(a => {
+      a.onclick = () => overlay.classList.remove('open');
     });
 
-    document.getElementById("menuBtn").onclick = () => drawer.classList.toggle("open");
-    document.getElementById("nextBtn").onclick = () => render(idx + 1);
-    hud.onclick = (e) => {
-      if (e.target.closest("a, button")) return;
-      render(idx + 1);
-    };
+    // Dynamic "Next" button label based on scroll
+    const sections = [
+      { id: 'home', next: '#skills', label: 'My Skills ↓' },
+      { id: 'skills', next: '#project', label: 'My Project ↓' },
+      { id: 'project', next: '#goal', label: 'My Goal ↓' },
+      { id: 'goal', next: '#home', label: 'Back to Top ↑' }
+    ];
+    const nextBtn = document.getElementById('next-btn');
+    const nextLabel = document.getElementById('next-label');
 
-    const pauseBtn = document.getElementById("pauseBtn");
-    const bars = document.getElementById("bars");
-    const pauseLabel = document.getElementById("pauseLabel");
-    pauseBtn.onclick = () => {
-      paused = !paused;
-      bars.classList.toggle("paused", paused);
-      pauseLabel.textContent = paused ? "▶" : "||";
-    };
-
-    let wheelLock = 0;
-    window.addEventListener("wheel", (e) => {
-      const now = Date.now();
-      if (now - wheelLock < 680) return;wheelLock = now;
-      render(idx + (e.deltaY > 0 ? 1 : -1));
-    }, { passive: true });
-
-    window.addEventListener("resize", () => {
-      camera.aspect = window.innerWidth / window.innerHeight;
-      camera.updateProjectionMatrix();
-      renderer.setSize(window.innerWidth, window.innerHeight);
+    window.addEventListener('scroll', () => {
+      const scrollPos = window.scrollY + window.innerHeight * 0.45;
+      for (const s of sections) {
+        const el = document.getElementById(s.id);
+        if (scrollPos >= el.offsetTop && scrollPos < el.offsetTop + el.offsetHeight) {
+          nextBtn.setAttribute('href', s.next);
+          nextLabel.textContent = s.label;
+          break;
+        }
+      }
     });
 
-    render(0);
+    // Space Canvas: Twinkling Stars + Rotating Earth + Galaxy Ring + Vortex
+    const canvas = document.getElementById('space-canvas');
+    const ctx = canvas.getContext('2d');
+    let W, H, stars = [], earthPts = [], ringPts = [], vortexPts = [];
 
-    const clock = new THREE.Clock();
-    function animate() {
-      requestAnimationFrame(animate);
-      const t = clock.getElapsedTime();
-      const pos = geo.attributes.position.array;
-
-      for (let i = 0; i < pos.length; i++) {
-        pos[i] += (targetPos[i] - pos[i]) * 0.045;
-      }
-      geo.attributes.position.needsUpdate = true;
-
-      if (!paused) {
-        points.rotation.y = STAGES[idx].shape === "name"
-          ? Math.sin(t * 0.55) * 0.1
-          : t * 0.14;
-        earth.rotation.y = t * 0.25;
-      }
-      renderer.render(scene, camera);
+    function resize() {
+      W = canvas.width = window.innerWidth;
+      H = canvas.height = window.innerHeight;
     }
-    animate();
+    window.addEventListener('resize', resize);
+    resize();
+
+    // Background Stars
+    for (let i = 0; i < 240; i++) {
+      stars.push({
+        x: Math.random() * W,
+        y: Math.random() * H,
+        r: Math.random() * 1.6 + 0.3,
+        alpha: Math.random(),
+        speed: Math.random() * 0.015 + 0.005,
+        color: Math.random() > 0.3 ? '#e9d5ff' : '#93c5fd'
+      });
+    }
+
+    // 3D Rotating Earth/Planet sphere particles
+    for (let i = 0; i < 650; i++) {
+      const theta = Math.random() * Math.PI * 2;
+      const phi = Math.acos((Math.random() * 2) - 1);
+      earthPts.push({ theta, phi, size: Math.random() * 1.7 + 0.6 });
+    }
+
+    // Galaxy Ring particles around Earth
+    for (let i = 0; i < 420; i++) {
+      const angle = Math.random() * Math.PI * 2;
+      const dist = 1.35 + Math.random() * 0.95;
+      const yOff = (Math.random() - 0.5) * 0.14;
+      ringPts.push({ angle, dist, yOff, size: Math.random() * 1.6 + 0.5 });
+    }
+
+    // Spiral Galaxy Vortex
+    for (let i = 0; i < 500; i++) {
+      const angle = Math.random() * Math.PI * 2;
+      const radius = 55 + Math.random() * 340;
+      vortexPts.push({
+        angle,
+        radius,
+        speed: 0.002 + (120 / (radius + 40)) * 0.003,
+        size: Math.random() * 2 + 0.5
+      });
+    }
+
+    let t = 0;
+    let mouseX = 0, mouseY = 0;
+    window.addEventListener('mousemove', e => {
+      mouseX = (e.clientX / W - 0.5) * 24;
+      mouseY = (e.clientY / H - 0.5) * 24;
+    });
+
+    function draw() {
+      ctx.clearRect(0, 0, W, H);
+      t += 0.006;
+
+      // Scroll progress (0 -> 1)
+      const maxScroll = Math.max(1, document.body.scrollHeight - H);
+      const progress = Math.min(1, window.scrollY / maxScroll);
+
+      // 1. Twinkling Stars
+      for (const s of stars) {
+        s.alpha += s.speed;
+        const a = 0.25 + Math.abs(Math.sin(s.alpha)) * 0.75;
+        ctx.globalAlpha = a;
+        ctx.fillStyle = s.color;
+        ctx.beginPath();
+        ctx.arc((s.x + mouseX * 0.3 + W) % W, (s.y + mouseY * 0.3 + H) % H, s.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;const cx = W / 2 + mouseX * 0.5;
+      const cy = H / 2 + mouseY * 0.5;
+
+      // 2. Rotating Earth & Galaxy Ring (strongest in Hero -> Project)
+      const earthOpacity = Math.max(0.18, 1 - Math.abs(progress - 0.38) * 1.45);
+      const earthRadius = Math.min(W, H) * 0.21;
+
+      // Soft Planet Core Glow
+      const grad = ctx.createRadialGradient(cx, cy, earthRadius * 0.2, cx, cy, earthRadius * 1.45);
+      grad.addColorStop(0, `rgba(124, 58, 237, ${0.18 * earthOpacity})`);
+      grad.addColorStop(0.6, `rgba(56, 189, 248, ${0.08 * earthOpacity})`);
+      grad.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.arc(cx, cy, earthRadius * 1.45, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Earth Sphere Particles
+      for (const p of earthPts) {
+        const th = p.theta + t * 0.7;
+        const x3 = Math.sin(p.phi) * Math.cos(th);
+        const y3 = Math.cos(p.phi);
+        const z3 = Math.sin(p.phi) * Math.sin(th);
+        const scale = 0.75 + (z3 + 1) * 0.25;
+        const px = cx + x3 * earthRadius;
+        const py = cy + y3 * earthRadius;
+        const depthAlpha = ((z3 + 1) / 2) * 0.85 * earthOpacity;
+
+        ctx.fillStyle = z3 > 0 ? `rgba(196, 181, 253, ${depthAlpha})` : `rgba(96, 165, 250, ${depthAlpha * 0.6})`;
+        ctx.beginPath();
+        ctx.arc(px, py, p.size * scale, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Tilted Galaxy Ring
+      for (const r of ringPts) {
+        const ang = r.angle + t * 0.45;
+        const x3 = Math.cos(ang) * r.dist;
+        const z3 = Math.sin(ang) * r.dist;
+        const y3 = r.yOff + z3 * 0.24;
+        const px = cx + x3 * earthRadius;
+        const py = cy + y3 * earthRadius;
+        const a = (0.35 + (z3 + 1) * 0.3) * earthOpacity;
+
+        ctx.fillStyle = `rgba(233, 213, 255, ${a})`;
+        ctx.beginPath();
+        ctx.arc(px, py, r.size, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // 3. Spiral Galaxy Vortex (fades in near the Goal section)
+      const vortexOpacity = Math.max(0, (progress - 0.55) * 2.2);
+      if (vortexOpacity > 0.02) {
+        for (const v of vortexPts) {
+          v.angle += v.speed;
+          const px = cx + Math.cos(v.angle) * v.radius;
+          const py = cy + Math.sin(v.angle) * v.radius * 0.75;
+          ctx.fillStyle = `rgba(167, 139, 250, ${Math.min(0.85, vortexOpacity * 0.65)})`;
+          ctx.beginPath();
+          ctx.arc(px, py, v.size, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      requestAnimationFrame(draw);
+    }
+    draw();
   </script>
 </body>
 </html>
